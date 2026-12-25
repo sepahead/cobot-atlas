@@ -1,0 +1,606 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{graphicx}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+\interfootnotelinepenalty=10000
+\setlength{\belowcaptionskip}{4pt}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  citecolor=blue,
+  pdftitle={cobot-atlas: A Synthetic 3D Mesh and Gaussian Splat Dataset for Collaborative Robot Simulation},
+  pdfauthor={Sepehr Mahmoudian},
+  pdfsubject={Robotics; 3D datasets; Gaussian splatting; robot manipulation; synthetic data},
+  pdfkeywords={robotics, 3D mesh dataset, Gaussian splatting, SPZ, SOG, synthetic data, collaborative robots, manipulation}
+}
+
+\title{\textbf{cobot-atlas: A Synthetic 3D Mesh and Gaussian Splat Dataset for Collaborative Robot Simulation}}
+\author{%
+  Sepehr Mahmoudian\\[0.25em]
+  \small Berlin, Germany\\
+  \small \href{https://orcid.org/0000-0003-0884-9343}{ORCID: 0000-0003-0884-9343} \textperiodcentered{}
+         \href{https://github.com/sepahead}{github.com/sepahead}%
+}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Collaborative robot (cobot) manipulation research requires 3D assets spanning industrial
+hardware, robot end-effectors, everyday household items, and perception-robustness props.
+Existing collections either scan limited household inventories or aggregate broad
+computer-graphics models without uniform robotics packaging or paired neural-rendering
+representations. This paper documents \texttt{cobot-atlas}, an open synthetic 3D dataset of
+2{,}024 glTF 2.0 Binary (GLB) meshes paired one-to-one with 4{,}048 compact 3D Gaussian
+splat containers (2{,}024 Niantic SPZ~v2 and 2{,}024 PlayCanvas SOG~v2 files;
+$\sim$38.8\,GB total, MIT metadata license). Organized across 31 categories, the collection
+comprises 2{,}023 manifest records, 1{,}936 distinct object identifiers, and 972 reference
+images (967 linked by manifest rows). The initial cloud-generated deposit is pinned on
+Hugging Face under DOI \href{https://doi.org/10.57967/hf/9199}{10.57967/hf/9199} (revision
+\texttt{425eef2}). Release \texttt{v1.1.0} on the same Hugging Face dataset keeps all
+2{,}024 GLB paths and manifest schemas intact while repairing 96 defective or misoriented
+object identifiers (107 GLB files and 79 reference images) via deterministic procedural PBR
+geometry, offline Apple Silicon \texttt{Qwen-Image-2.1}-to-\texttt{TRELLIS.2-4B}
+reconstruction through \texttt{relief-atlas}, and automated floating-debris pruning,
+together with full-dataset \texttt{.spz} and \texttt{.sog} Gaussian splats verified live in
+SparkJS and PlayCanvas. All 3D meshes and Gaussian splats are hosted exclusively on Hugging
+Face; the online and local generation pipelines, prompt manifests, unit tests, and
+descriptor source are archived separately on Zenodo without binary assets (concept DOI
+\href{https://doi.org/10.5281/zenodo.20697491}{10.5281/zenodo.20697491}, version 1.1.0).
+This descriptor presents the motivation, related collections, online and local generation
+workflows, dual-format conversion, intended uses, task coverage, file structure, and
+limitations.
+\end{abstract}
+
+\section{Introduction and Motivation}
+
+Simulation-driven manipulation research, visual policy learning, and vision-language-action
+(VLA) benchmarking depend on diverse 3D object libraries in standard simulator formats. In
+practice, robotics researchers face two persistent bottlenecks. First, asset coverage is
+fragmented: scanned manipulation benchmarks such as YCB~\cite{calli2015benchmark} and
+Google Scanned Objects~\cite{downs2022gso} provide accurate household items but contain few
+industrial parts, robot end-effectors, or perception stress-test props, whereas massive
+general-purpose graphics repositories such as ShapeNet~\cite{chang2015shapenet} and
+Objaverse~\cite{deitke2023objaverse} require heavy filtering, re-orientation, and cleanup
+before they load reliably into robotics workflows. Second, robotics tooling increasingly
+splits between classical polygon-based physics simulators (Isaac Sim, MuJoCo, PyBullet,
+Gazebo) and real-time 3D Gaussian splatting (3DGS) renderers~\cite{kerbl20233dgs} used for
+lightweight browser inspection, neural scene composition, and synthetic-camera pipelines.
+
+\texttt{cobot-atlas} addresses both bottlenecks in one curated, manifest-indexed release.
+It combines industrial hardware (bearings, gears, connectors, fasteners, actuators), robot
+components (arms, grippers, depth sensors, mobile bases), everyday objects, manipulation
+fixtures, and perception-robustness props (OpenCV-verified calibration boards, occluders,
+transparent solids, distractors) inside a single right-handed Y-up coordinate frame and
+unit-normalized scale. In release \texttt{v1.1.0}, every one of the 2{,}024 glTF 2.0 Binary
+(GLB)~\cite{gltf} meshes is accompanied by paired Niantic SPZ~v2 (\texttt{.spz}) and
+PlayCanvas SOG~v2 (\texttt{.sog}) Gaussian splats, together with a self-contained offline
+local pipeline for deterministic repairs and extensions. Following datasheets for
+datasets~\cite{gebru2021datasheets}, this paper documents how the dataset is built, how it
+can be used, where its coverage is strong or sparse, and what limitations downstream users
+must account for.
+
+\section{Related Work}
+
+Table~\ref{tab:related} compares \texttt{cobot-atlas} against five widely used 3D object
+collections. Real-scan datasets excel at metric fidelity for household grasping and
+repeatable physical benchmarks, while CAD and artist-authored collections supply broad
+visual diversity for general 3D vision and generative modeling. However, none of these five
+collections pairs industrial cobot hardware, calibration and occlusion props, and everyday
+manipulation items with one-to-one compact 3D Gaussian splat containers in both major WebGL
+production formats. \texttt{cobot-atlas} is deliberately narrower and smaller than
+general-purpose repositories; its goal is to give robotics engineers one consistent
+dual-format catalog without manual cross-repository re-packaging.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison with widely used 3D object collections. Sizes reflect the cited
+  primary sources.}\label{tab:related}
+\vspace{4pt}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.90cm}
+                  >{\raggedright\arraybackslash}p{2.75cm}
+                  >{\raggedright\arraybackslash}p{3.65cm}
+                  >{\raggedright\arraybackslash}p{4.55cm}@{}}
+\toprule
+Dataset & Geometry source & Reported size & Primary scope \\
+\midrule
+YCB~\cite{calli2015benchmark} & Real scans & 77 objects, 5 categories & Household manipulation benchmarks \\
+Google Scanned Objects~\cite{downs2022gso} & Real scans & Over 1{,}000 household items & Household object simulation \\
+OmniObject3D~\cite{wu2023omniobject3d} & Real scans & 6{,}000 objects, 190 categories & 3D perception and reconstruction \\
+ShapeNet~\cite{chang2015shapenet} & CAD models & Over 3{,}000{,}000 indexed models & Graphics and general 3D vision \\
+Objaverse~\cite{deitke2023objaverse} & Artist-made 3D models & Over 800{,}000 objects & General 3D vision and generation \\
+\midrule
+cobot-atlas (this work) & Synthetic (cloud + local/procedural) & 2{,}024 GLBs + 4{,}048 splats, 31 categories & Cobot manipulation, perception props, and 3DGS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Online and Local Generation Pipelines, Repairs, and Gaussian Splats}\label{sec:construction}
+
+Figure~\ref{fig:pipeline} gives an end-to-end overview of how \texttt{cobot-atlas} assets
+are created, checked, and packaged. Structured category recipes flow into three creation
+paths---the initial online cloud baseline (\texttt{v1.0.0}) plus two offline local pathways
+added in \texttt{v1.1.0} (code-built exact geometry and on-device Apple Silicon AI
+reconstruction)---followed by automated quality checks, optional local AI visual
+inspection, and dual-format export to Hugging Face.
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/pipeline.pdf}
+  \caption{End-to-end architecture of \texttt{cobot-atlas}. Solid boxes show required core
+    stages; dashed boxes mark optional local AI helpers (prompt refinement and multi-angle
+    visual inspection via \texttt{oMLX}). All 3D meshes and paired \texttt{.spz}/\texttt{.sog}
+    Gaussian splats are hosted exclusively on Hugging Face, while GitHub and Zenodo archive
+    only code, manifests, tests, and documentation.}
+  \label{fig:pipeline}
+\end{figure}
+
+\subsection{Initial Online Cloud Generation (DOI Revision \texttt{425eef2}, v1.0.0)}
+
+The initial deposit was produced by a two-stage online pipeline backed by cloud-hosted
+text-to-image and image-to-3D inference APIs (archived under \texttt{scripts/cloud/}).
+First, structured category manifests synthesized studio reference images using Flux Schnell
+and GPT-Image-1.5. Second, image-to-3D reconstruction converted each studio reference into
+a unit-normalized GLB mesh using Trellis and Trellis~2 as primary models and Hunyuan3D~v3
+as fallback. Whenever a reference image was produced, it was stored alongside the mesh.
+
+The Hugging Face dataset DOI (\href{https://doi.org/10.57967/hf/9199}{10.57967/hf/9199})
+pins immutable commit \texttt{425eef2}.\footnote{Full commit hash:
+\texttt{425eef202822dcbcdc52440b2c7f986cbd41d5dd}.} The central manifest
+\texttt{meshes.json} records 2{,}023 entries, and \texttt{categories.json} summarizes the
+31 categories. Per-mesh \texttt{metadata.json} files are not stored in the Hugging Face
+data tree.
+
+\subsection{Full-Dataset Audit and Asset Repairs (v1.1.0)}
+
+After initial publication, automated geometric screening of all 2{,}023 manifest-listed GLB
+meshes (checking glTF 2.0 binary alignment, spatially welded minimax-bottleneck detached
+islands, resting-base support span, thin-shell aspect ratios, and void-black textures)
+flagged 174 candidates. Multi-angle visual inspection of every flagged asset, combined with
+a 172-asset visual sweep across alphabet blocks, Ball Grid Array (BGA) semiconductor
+packages, dice, geometric primitives, zone markers, and beads, exposed recurring neural
+image-to-3D failure modes: unreadable fiducial boards, hallucinated room interiors inside
+flat occlusion panels, opaque white glass solids, shredded wireframe wooden letter blocks,
+hollow cube-shaped BGA packages, malformed dexterous fingers, semantic mismatches (an alarm
+clock stored under \nolinkurl{misc_photograph} and a shell under
+\nolinkurl{pendant_heart}), and floating debris fragments.
+
+To fix every confirmed defect while preserving the single Hugging Face dataset entry, its
+cumulative download history, its manifest schema, and all 2{,}024 GLB file paths, atomic
+repair updates on Hugging Face \texttt{main} (culminating at GLB repair commit
+\texttt{4c903b3}\footnote{Full GLB repair commit:
+\texttt{4c903b3738eb4c67b628f1d44d31f5d0b8be3443} (data tree \texttt{9ccf689}), tagged
+together with paired Gaussian splats as \texttt{v1.1.0}.}) replaced \textbf{96 distinct
+object identifiers}---covering \textbf{107 GLB files} (including multi-category duplicates)
+and \textbf{79 reference PNGs}---via three controlled pathways:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Deterministic procedural PBR geometry (84 object identifiers):}
+    Eight calibration targets (OpenCV-verified 7$\times$5 ChArUco and 5$\times$4 ArUco
+    boards, single ArUco marker, 8$\times$6 and 9$\times$6 checkerboards, 24-patch Macbeth
+    ColorChecker, six-face metrology cube, and 30\,cm stainless metric ruler), six
+    freestanding occlusion panels (matte black, gray, white, and transmissive acrylic),
+    eleven beveled 3D directional and zone markers (curved and double arrows, checkmark,
+    star, square pads, and safety-red X), eight transmissive and frosted solids
+    (\texttt{KHR\_materials\_transmission} and \texttt{KHR\_materials\_ior}), all 26
+    beveled maple wooden alphabet blocks (\nolinkurl{letter_block_A}--\nolinkurl{Z}),
+    seven flat BGA packages (\nolinkurl{ic_BGA_chip_v*} with solder-ball grids and laser
+    markings), three rounded ivory 6-sided dice and dice-set assets, eight geometric
+    primitives (chamfered matte and brushed-metal cubes, red H-block, glossy billiard cue
+    ball, and matte ping-pong ball), a blown-glass bell jar on a turned walnut base
+    (\nolinkurl{bell_jar}), a twelve-face beveled dodecahedron
+    (\nolinkurl{distractor_colorful}), an anatomically accurate smooth-normal left Shadow
+    Dexterous Hand (\nolinkurl{gripper_shadow_hand}, 67{,}996 faces, distinct dorsal armor
+    vs.\ tactile palm, one lateral thumb and four graduated fingers), a desktop calculator
+    with angled LCD and labeled keys (\nolinkurl{office_calculator}), a glossy alpine
+    landscape photograph print (\nolinkurl{misc_photograph}), a sterling-silver puffed
+    heart pendant (\nolinkurl{pendant_heart}), and a translucent 5\,mm through-hole green
+    LED (\nolinkurl{switch_led_5mm_green_v9}). Direct OpenCV checks verified ChArUco and
+    ArUco corner detection on both packed board textures and oblique renders.
+  \item \textbf{Local Apple Silicon AI reconstruction via \texttt{relief-atlas} (7 complex
+    objects):} Seven household, manipulation, and industrial items
+    (\texttt{drawer\_unit\_open\_top}, \texttt{block\_jenga\_tower},
+    \texttt{peg\_insertion\_board}, \texttt{shelf\_industrial},
+    \texttt{mug\_tilted\_red}, \texttt{bottle\_\allowbreak lying\_\allowbreak flat\_\allowbreak water},
+    and \texttt{bowl\_inverted\_metal}) were regenerated locally on-device using the
+    open-source \texttt{relief-atlas} pipeline~\cite{mahmoudian2026reliefatlas}:
+    \texttt{Qwen-Image-2.1} with BiRefNet background matting for clean RGBA cutouts,
+    followed by \texttt{TRELLIS.2-4B} (\texttt{1024\_cascade} with 2048$\times$2048 PBR
+    texture baking). Every asset passed glTF 2.0 binary alignment checks, automated
+    geometry QA, and six-angle visual review (hero, right, back, left, top, and underside
+    views).
+  \item \textbf{Floating-debris pruning and verified counterpart repair (5 objects):}
+    Three otherwise sound meshes (\nolinkurl{conn_banana_plug_pcb_mount_0},
+    \nolinkurl{mushroom_cap} across two categories, and
+    \nolinkurl{fabric_curtain_polkadot}) were cleaned by spatially welded detached-island
+    pruning (reducing detached components to zero), and two malformed small-item beads
+    (\nolinkurl{bead_blue} and \nolinkurl{bead_wooden_red}) were replaced with their
+    verified clean wooden-bead counterparts from the manipulation category.
+\end{itemize}
+
+\subsection{Local Offline Pipeline, Optional Pathways, and Reproducibility}
+
+In addition to the historical cloud scripts, release \texttt{v1.1.0} ships a self-contained
+offline local pipeline (\texttt{scripts/local/}) with exact dependency pins in
+\texttt{requirements-local.txt} so external researchers can reproduce repairs or generate
+new objects privately on Apple Silicon without paid cloud APIs:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Routing and optional AI prompt planning:} By default,
+    \texttt{prompt\_\allowbreak builder.py} uses deterministic robotics rules to route
+    precision items to code-built procedural builders
+    (\texttt{procedural\_\allowbreak builders.py} and
+    \texttt{procedural\_\allowbreak repairs.py}) and complex organic or industrial shapes
+    to local neural generation (\texttt{Qwen-Image-2.1} + \texttt{BiRefNet} $\rightarrow$
+    \texttt{TRELLIS.2-4B}). Passing \texttt{--prompt-mode hybrid} or \texttt{llm} enables
+    an optional local \texttt{omlx}~0.8.9 prompt helper (\texttt{Qwen4-35B-A3B-oQ4e-mtp})
+    that refines complex descriptions offline while preserving deterministic defaults.
+  \item \textbf{Automatic QA and optional AI visual inspection:} Every generated mesh
+    passes deterministic checks (\texttt{vlm\_qa.py}) for glTF alignment, resting-base
+    stability, symmetry, OpenCV fiducial readability, and detached floating fragments. When
+    isolated debris appears, the orchestrator prunes detached components on welded geometry
+    at zero GPU cost before spending another diffusion pass. Passing \texttt{--vlm-qa}
+    activates an optional multi-stage AI visual inspector over six-angle studio renders
+    (\texttt{render\_multiview.mjs}): global defect triage, active 2$\times$ zoom-crop
+    reinspection of flagged regions, and optional text/part cross-checks
+    (\texttt{chandra-ocr-2-8bit-mlx}, \texttt{LocateAnything-3B-bf16}).
+  \item \textbf{Deterministic by default with autonomous controls:}
+    \texttt{run\_\allowbreak local\_\allowbreak pipeline.py} derives order-independent
+    SHA-256 seeds from item ID, stage, and attempt count (with an explicit
+    \texttt{--non-deterministic} opt-in that still stamps realized OS seeds into run
+    records). Multi-category duplicates are reused automatically by SHA-256 digest, failed
+    attempts feed QA diagnostics back into adapted retry prompts, and atomic checkpoints
+    keep multi-hour campaigns resumable.
+  \item \textbf{Pinned runtime stack:} Reference synthesis uses Python~3.12.11,
+    PyTorch~2.13.0, \texttt{diffusers}~0.41.0.dev0, and \texttt{transformers}~5.18.0; 3D
+    decoding, procedural synthesis, and splat export use Python~3.11.13, PyTorch~2.12.0,
+    \texttt{trimesh}~5.0.0, OpenCV~4.12.0, Pillow~12.3.0, and Niantic \texttt{spz}; WebGL
+    turnaround and splat verification use \texttt{three}~0.188.0, \texttt{Playwright}~1.62.1,
+    \texttt{@sparkjsdev/spark}~2.4.0, and \texttt{playcanvas}~2.25.0.
+\end{itemize}
+
+\subsection{Paired 3D Gaussian Splat Containers (\texttt{.spz} and \texttt{.sog})}
+
+Release \texttt{v1.1.0} generates deterministic 3D Gaussian splat companions alongside
+every single one of the 2{,}024 GLB meshes (\texttt{scripts/local/splat\_export.py}).
+Rather than random point sampling---which introduces noisy holes and back-face bleed on
+thin calibration boards---the exporter places tangent-aligned 2D surfels on a regular
+barycentric sub-triangle lattice ($\sim$150{,}000 Gaussians per object), sets each surfel's
+in-plane radius from local triangle area ($1.42\times$ overlap) with thin normal thickness
+($0.04\times$ radius), samples PBR textures, and bakes neutral studio irradiance so object
+curvature reads cleanly in unlit 3DGS viewers.
+
+Because real-time WebGL engines adopt different native splat containers, \texttt{v1.1.0}
+ships \textbf{both} compact production formats for all 2{,}024 objects (4{,}048 files,
+5.28\,GB total, zero conversion failures):
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Niantic SPZ~v2 (\texttt{<mesh\_name>.spz}, 2{,}024 files, 2.92\,GB):}
+    Gzip-compressed SPZ~v2 in right-handed Y-up (RUB) coordinates, explicitly pinned to
+    version~2 for broad compatibility (newer default \texttt{spz} pack options emit
+    uncompressed v4). Verified live in \texttt{@sparkjsdev/spark}~2.4.0
+    (\texttt{three}~0.188.0), and directly compatible with SparkJS~0.1.x, Niantic
+    Scaniverse, CREBAIN, and Melkor.
+  \item \textbf{PlayCanvas SOG~v2 (\texttt{<mesh\_name>.sog}, 2{,}024 files, 2.36\,GB):}
+    Morton-sorted lossless WebP texture bundles with 256-entry log-scale and SH0 codebooks.
+    PlayCanvas Engine~2.25.0 natively loads \texttt{.sog} and \texttt{.ply} via
+    \texttt{GSplatHandler} (not \texttt{.spz}); live WebGL verification confirmed identical
+    upright bounding boxes and visual fidelity across both \texttt{playcanvas}~2.25.0
+    (\texttt{GSplatSogResource}) and \texttt{@sparkjsdev/spark}~2.4.0
+    (\texttt{PCSOGSZIP}).
+\end{itemize}
+
+Across \texttt{v1.0.0} and \texttt{v1.1.0}, \texttt{meshes.json} stays byte-identical and
+all 2{,}024 GLB paths remain unchanged. Researchers requiring the exact initial cloud
+meshes can check out DOI revision \texttt{425eef2}; researchers seeking the repaired meshes
+and paired \texttt{.spz}/\texttt{.sog} splats should use tag \texttt{v1.1.0} (current
+\texttt{main}).
+
+\section{Dataset Composition}
+
+Table~\ref{tab:categories} lists all 31 categories and their exact \texttt{meshes.json}
+record counts (2{,}023 total). One unlisted alternate reconstruction in the primitives
+folder (\texttt{primitives/\allowbreak red\_cube/\allowbreak red\_cube\_\allowbreak hunyuan3d.glb})
+brings the on-disk GLB count to 2{,}024 files (each paired with \texttt{.spz} and
+\texttt{.sog} splats in \texttt{v1.1.0}). Because 87 objects belong to two complementary
+categories, the 2{,}023 manifest rows reference 1{,}936 distinct object identifiers.
+Whereas \texttt{categories.json} totals 228 primitives and 2{,}024 GLB files overall,
+Table~\ref{tab:categories} reports the authoritative per-row manifest counts.
+
+{\small
+\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{3.5cm} r >{\raggedright\arraybackslash}p{7.6cm}@{}}
+\caption{Category roster and manifest record counts in \texttt{cobot-atlas}
+  (\texttt{meshes.json}).}\label{tab:categories}\\
+\toprule
+\# & Category & Count & Representative contents \\
+\midrule
+\endfirsthead
+\toprule
+\# & Category & Count & Representative contents \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & industrial & 734 & Integrated circuits, connectors, passives, bearings, gears, shafts, couplings, motors, actuators, sensors, fasteners, hydraulics, pneumatics, structural parts, enclosures \\
+2 & primitives & 227 & Cubes, spheres, cylinders, cones, tori, pyramids, capsules, ellipsoids, wedges, prisms, stars, hearts, crescents, crosses, tetrahedra (nominal 3--10\,cm) \\
+3 & household & 179 & Kitchen utensils, bathroom items, containers, bowls, baskets, boxes, bottles, mugs, cups, jars, vases, tables, drawers \\
+4 & manipulation & 163 & Stacking blocks, bin-sorting pieces, peg-in-hole sets, Tower of Hanoi discs, shape-sorter pieces, letter/number blocks, balance toys, magnetic objects \\
+5 & robotics & 88 & Robot arms, parallel and dexterous grippers, depth cameras, LiDAR sensors, mobile bases (differential, omnidirectional, tracked) \\
+6 & ycb\_objects & 72 & YCB-inspired benchmark items: mustard bottle, spam can, cracker box, pudding box, gelatin box, tuna can, pitcher, bowls, cups, plates, utensils \\
+7 & food & 66 & Fruits (apple, banana, orange, strawberry, grape, lemon, cherry, pear, watermelon, pineapple), vegetables (potato, carrot, tomato), prepared foods \\
+8 & misc & 57 & Wallets, books, candles, eyeglasses, sunglasses, snow globes, trophies, umbrellas, keys, mirrors \\
+9 & fabric & 48 & Cloth pieces, towels, curtains (striped, polka-dot), draped fabric, folded cloth, blankets, rope \\
+10 & animals\_figures & 43 & Animal figurines (bear, cat, dog, elephant, lion, dinosaurs, dolphin, whale) and human figures (astronaut, chef, doctor, firefighter, police) \\
+11 & tools & 41 & Screwdrivers, wrenches, pliers, hammers, bolts, nuts, padlocks, horseshoe magnets, brackets \\
+12 & toys\_games & 40 & Toy cars, airplanes, boats, interlocking bricks, chess pieces, dice, dominoes, marbles, frisbees, yo-yos, teddy bears, spinning tops \\
+13 & vehicles & 30 & Sedans, SUVs, sports cars, pickups, semi trucks, buses, airplanes, helicopters, boats, submarines, motorcycles, bicycles, cranes, tractors, mobile bases \\
+14 & environments & 29 & Lab tables, industrial workbenches, cafe tables, workshop tables, shelving, conveyor sections, multi-object VLA scene props \\
+15 & coins\_small\_items & 24 & Coins, buttons, beads, rings, earrings, necklaces, cufflinks, pendants \\
+16 & textured\_objects & 20 & Bumpy, fuzzy, honeycomb, knurled, perforated, ribbed, rough, smooth, spiky, and wavy surface specimens \\
+17 & laboratory & 17 & Beakers, Erlenmeyer flasks, test tubes, pipettes, microscopes, Bunsen burners, graduated cylinders, petri dishes \\
+18 & blocks\_building & 16 & Jenga blocks, Kapla planks, arch blocks, bricks, unit blocks, triangular prisms, stairs, ramps \\
+19 & zone\_markers & 15 & Directional arrows, circle/square/star markers, checkmarks, X marks \\
+20 & art\_supplies & 13 & Paintbrushes, crayons, colored pencils, paint tubes, clay blocks, chalk sticks, glue sticks, canvas, palette, easel \\
+21 & articulated & 13 & Chains, folding rulers, hinge mechanisms, pliers, scissors, tongs, beaded snakes \\
+22 & sports\_equipment & 12 & Dumbbells, kettlebells, yoga mats, jump ropes, resistance bands, baseballs, tennis balls, soccer balls, frisbees \\
+23 & medical & 10 & Bandage rolls, adhesive bandages, syringes, stethoscopes, pill bottles, gloves, masks, thermometers, first-aid kits \\
+24 & music\_instruments & 10 & Harmonicas, recorders, maracas, tambourines, triangles, xylophone keys, drumsticks, metronomes, tuning forks \\
+25 & calibration & 9 & Checkerboards, ArUco and ChArUco boards, ArUco marker, Macbeth color chart, reference cube, metric ruler, calibration sphere \\
+26 & deformable & 8 & Sponges, stress balls, deformable balls \\
+27 & distractors & 8 & Shiny, colorful, blinking-light, noise-maker, moving-toy, and patterned visual distractors \\
+28 & occluders & 8 & Freestanding matte black, gray, white, and transparent acrylic occlusion panels \\
+29 & transparent\_objects & 8 & Transparent and frosted cubes, spheres, and cylinders \\
+30 & plants\_nature & 8 & Plant pots, flowers, leaves, starfish \\
+31 & packaging & 7 & Bubble wrap, envelopes, shipping boxes, packing peanuts, padded envelopes, tape rolls, labels \\
+\midrule
+ & \textbf{Total (manifest records)} & \textbf{2{,}023} & \\
+\end{longtable}
+}
+
+Figure~\ref{fig:gallery} displays six representative objects from each of seven robotics
+roles that group the 31 categories, rendered from repaired revision \texttt{4c903b3}
+(\texttt{v1.1.0}) under one uniform three.js camera, light rig, and studio shadow. Every
+mesh is checked against its SHA-256 digest before rendering and pairs directly with
+\texttt{.spz} and \texttt{.sog} Gaussian splats on Hugging Face.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/gallery.pdf}
+  \caption{Forty-two representative objects from \texttt{cobot-atlas} (revision
+    \texttt{4c903b3} / \texttt{v1.1.0}), six for each of seven robotics roles. Each mesh is
+    scaled to fill its tile under a uniform studio camera, so relative physical sizes are
+    not comparable across tiles. Every shown mesh pairs with \texttt{.spz} and \texttt{.sog}
+    Gaussian splats.}
+  \label{fig:gallery}
+\end{figure}
+
+\section{Intended Uses and Robotics Task Coverage}
+
+Shipping unified meshes and paired Gaussian splats supports five concrete robotics and
+embodied-AI workflows:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Physics simulation and manipulation:} Direct GLB loading into Isaac Sim,
+    MuJoCo, PyBullet, and Gazebo for pick-and-place, kitting, stacking, and peg-insertion
+    scenes (once task-specific collision hulls and mass parameters are assigned).
+  \item \textbf{Industrial assembly and tool use:} Broad coverage of fasteners, bearings,
+    gears, connectors, extrusions, hand tools, and robot grippers that household-only scan
+    benchmarks omit.
+  \item \textbf{VLA visual policy training and domain randomization:} Large visual variety
+    across 31 categories and paired studio reference images for evaluating language-guided
+    grasping and out-of-distribution generalization.
+  \item \textbf{Perception robustness and camera calibration:} Dedicated transparent,
+    frosted, deformable, high-texture, occluding, and distractor objects alongside
+    OpenCV-verified ChArUco/ArUco boards and color charts.
+  \item \textbf{Real-time 3D Gaussian splat rendering and web visualization:} Zero-conversion
+    loading of \texttt{.spz} and \texttt{.sog} assets into browser and embodied-agent
+    viewers (SparkJS, PlayCanvas, SuperSplat, CREBAIN, Melkor) for fast multi-object scene
+    composition and visual inspection.
+\end{enumerate}
+
+Figure~\ref{fig:coverage} maps the 2{,}023 manifest records to eight manipulation and
+perception tasks by category name and identifier prefix. Because one asset can support
+several tasks, counts overlap and act as a structural coverage proxy rather than manual
+task annotations. Grasping and pick-and-place (520 records) and assembly and insertion
+(345 records) have the broadest support, followed by perception robustness (100), tool use
+(87), mobile robots in human spaces (81), bin picking and logistics (39), calibration and
+localization (27), and articulated interaction (24). Panel~(b) explicitly documents sparse
+or missing asset classes for future extensions, including containers with separate lids,
+ISO~9409 tool changers, standard Euro/KLT totes, door handles, and AprilTag/QR fiducials.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/coverage.pdf}
+  \caption{Robotics task coverage and gaps in \texttt{cobot-atlas} (\texttt{v1.1.0}).
+    (a)~Manifest records by role and category, ordered from the largest category; labels
+    sit inside bars when they fit, with color-matched chips listing remaining categories.
+    (b)~Eight robotics tasks with matching record counts, available examples, and suggested
+    additions.}
+  \label{fig:coverage}
+\end{figure}
+
+\section{File Structure and Technical Properties}
+
+The Hugging Face repository holds \texttt{README.md}, \texttt{categories.json},
+\texttt{meshes.json}, and a \texttt{data/} tree with one directory per category. In release
+\texttt{v1.1.0}, each object folder stores \texttt{<mesh\_name>.glb}, paired Gaussian splat
+containers \texttt{<mesh\_name>.spz} and \texttt{<mesh\_name>.sog}, and, when present,
+\texttt{<mesh\_name>\_reference.png} (972 PNG files in total, 967 named in
+\texttt{meshes.json} and 5 unlisted). Table~\ref{tab:properties} summarizes the technical
+properties of the release.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of \texttt{cobot-atlas} asset properties on Hugging Face (\texttt{v1.1.0}).}\label{tab:properties}
+\vspace{4pt}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Property & Value \\
+\midrule
+Mesh format & GLB (glTF 2.0 Binary), 2{,}024 files ($\sim$33.5\,GB) \\
+Gaussian splat formats & SPZ~v2 gzip (2{,}024 files, 2.92\,GB) + SOG~v2 WebP (2{,}024 files, 2.36\,GB) \\
+Verified splat viewers & \texttt{@sparkjsdev/spark}~2.4.0 (\texttt{.spz}, \texttt{.sog}); \texttt{playcanvas}~2.25.0 (\texttt{.sog}) \\
+Coordinate system & Y-up, right-handed (RUB for GLB, SPZ~v2, and SOG~v2) \\
+Scale & Unit-normalized ($\sim$1 unit maximum bounding extent) \\
+Nominal object size & 3--20\,cm (uncalibrated; rescale per simulator task) \\
+Manifest records & 2{,}023 (1{,}936 distinct object identifiers across 31 categories) \\
+Reference images & 972 PNG files (967 linked by manifest rows) \\
+Total deposit size & $\sim$38.8\,GB (hosted exclusively on Hugging Face; no Git LFS) \\
+License & MIT (declared in dataset and code metadata) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Synthetic geometry and uncalibrated scale:} Except for the 84 deterministic
+    procedural PBR identifiers in \texttt{v1.1.0}, meshes originate from neural
+    text-to-image and image-to-3D models and can still exhibit minor geometric,
+    topological, or texture imperfections. All meshes and splats use unit-normalized bounds
+    rather than calibrated metric dimensions.
+  \item \textbf{Baked splat illumination and static visual assets:} The \texttt{.spz} and
+    \texttt{.sog} splats are surface-lattice conversions with neutral studio irradiance
+    baked into zero-order spherical-harmonics (SH0) color coefficients (no view-dependent
+    higher-order SH bands). The release supplies static visual assets only---no mass,
+    friction, inertia, collision hulls, kinematic joints, grasp labels, or simulator
+    benchmark runs.
+  \item \textbf{Proxy task coverage and manifest quirks:} Task counts in
+    Figure~\ref{fig:coverage} are rule-based rather than human-labeled. YCB-inspired
+    objects share recognizable names with YCB~\cite{calli2015benchmark} but do not
+    reproduce official scanned YCB geometry. Minor count discrepancies exist between
+    \texttt{meshes.json} (2{,}023 rows) and \texttt{categories.json} (2{,}024 GLBs,
+    including one unlisted alternate cube), and 87 identifiers appear in two categories.
+  \item \textbf{Reproducibility and rights:} Cloud inference APIs evolve over time, so
+    re-running the archived online scripts will not yield byte-identical meshes. While
+    metadata declares the MIT License, upstream provider terms and third-party product
+    trade dress (such as YCB-inspired packaging) have not been independently audited;
+    downstream users should verify suitability and rights for their intended deployment.
+\end{itemize}
+
+\section{Availability, Licensing, and Citation}
+
+All 3D mesh and Gaussian splat data live exclusively on Hugging Face; the Zenodo software
+record archives only the generation scripts, prompt manifests, unit tests, figures, and
+paper source (with raw output folders, \texttt{.glb}, \texttt{.spz}, \texttt{.sog}, and
+\texttt{.splat} files excluded via \texttt{.gitattributes}, and zero Git LFS usage):
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{3D Mesh \& Gaussian Splat Dataset (Hugging Face, $\sim$38.8\,GB):}\\
+    \url{https://huggingface.co/datasets/torusprime/cobot-atlas}\\
+    Dataset DOI (immutable \texttt{v1.0.0} revision \texttt{425eef2}):
+    \href{https://doi.org/10.57967/hf/9199}{10.57967/hf/9199}; repaired meshes plus paired
+    \texttt{.spz}/\texttt{.sog} splats: tag \texttt{v1.1.0} (GLB repair commit
+    \texttt{4c903b3}).
+  \item \textbf{Generation Pipeline \& Manifests (Zenodo Software Archive, zero binaries):}\\
+    Concept DOI (all versions, including v1.1.0):
+    \href{https://doi.org/10.5281/zenodo.20697491}{10.5281/zenodo.20697491}.
+  \item \textbf{Source Repository:} \url{https://github.com/sepahead/cobot-atlas}
+\end{itemize}
+
+\clearpage
+\noindent\begin{minipage}{\linewidth}
+{\footnotesize
+\begin{verbatim}
+@misc{mahmoudian2026cobotatlas,
+  author    = {Mahmoudian, Sepehr},
+  title     = {cobot-atlas: A Synthetic 3D Mesh and Gaussian Splat Dataset
+               for Collaborative Robot Simulation},
+  year      = {2026},
+  publisher = {Hugging Face},
+  doi       = {10.57967/hf/9199},
+  url       = {https://huggingface.co/datasets/torusprime/cobot-atlas}
+}
+
+@software{mahmoudian2026cobotatlas_code,
+  author    = {Mahmoudian, Sepehr},
+  title     = {cobot-atlas: Generation Pipeline for a Synthetic 3D Mesh
+               and Gaussian Splat Dataset for Collaborative Robot Simulation},
+  version   = {1.1.0},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.20697491},
+  url       = {https://doi.org/10.5281/zenodo.20697491}
+}
+\end{verbatim}
+}
+\end{minipage}
+
+\section*{Acknowledgements}
+
+The YCB-inspired category draws its object roster inspiration from the YCB Object and Model
+Set~\cite{calli2015benchmark}. Initial dataset assets were generated via cloud-hosted
+text-to-image (Flux Schnell, GPT-Image-1.5) and image-to-3D (Trellis, Trellis~2,
+Hunyuan3D~v3) models; subsequent local mesh repairs used the \texttt{Qwen-Image-2.1} and
+\texttt{TRELLIS.2-4B} pipeline from \texttt{relief-atlas}~\cite{mahmoudian2026reliefatlas}.
+
+{\small
+\begin{thebibliography}{9}
+\bibitem{calli2015benchmark}
+B. Calli, A. Walsman, A. Singh, S. Srinivasa, P. Abbeel, and A. M. Dollar,
+``The YCB Object and Model Set: Towards Common Benchmarks for Manipulation Research,''
+in \emph{Proc. IEEE Int. Conf. on Advanced Robotics (ICAR)}, 2015.
+
+\bibitem{chang2015shapenet}
+A. X. Chang, T. Funkhouser, L. Guibas, P. Hanrahan, Q. Huang, Z. Li, S. Savarese,
+M. Savva, S. Song, H. Su, J. Xiao, L. Yi, and F. Yu,
+``ShapeNet: An Information-Rich 3D Model Repository,''
+arXiv preprint arXiv:1512.03012, 2015.
+
+\bibitem{deitke2023objaverse}
+M. Deitke, D. Schwenk, J. Salvador, L. Weihs, O. Michel, E. VanderBilt, L. Schmidt,
+K. Ehsani, A. Kembhavi, and A. Farhadi,
+``Objaverse: A Universe of Annotated 3D Objects,''
+in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2023.
+
+\bibitem{downs2022gso}
+L. Downs, A. Francis, N. Koenig, B. Kinman, R. Hickman, K. Reymann, T. B. McHugh, and
+V. Vanhoucke,
+``Google Scanned Objects: A High-Quality Dataset of 3D Scanned Household Items,''
+in \emph{Proc. IEEE Int. Conf. Robotics and Automation (ICRA)}, 2022.
+
+\bibitem{gebru2021datasheets}
+T. Gebru, J. Morgenstern, B. Vecchione, J. W. Vaughan, H. Wallach, H. Daum\'e III, and
+K. Crawford,
+``Datasheets for Datasets,''
+\emph{Commun. ACM}, vol. 64, no. 12, pp. 86--92, 2021.
+
+\bibitem{gltf}
+Khronos Group, ``glTF 2.0 Specification,'' 2021.
+\url{https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html}
+
+\bibitem{kerbl20233dgs}
+B. Kerbl, G. Kopanas, T. Leimk\"uhler, and G. Drettakis,
+``3D Gaussian Splatting for Real-Time Radiance Field Rendering,''
+\emph{ACM Trans. Graph.}, vol. 42, no. 4, pp. 139:1--139:14, 2023.
+
+\bibitem{mahmoudian2026reliefatlas}
+S. Mahmoudian, ``relief-atlas: Local and Cloud Synthetic 3D Generation Pipeline for
+Disaster Relief and Civil Protection,'' GitHub software repository, 2026.
+\url{https://github.com/sepahead/relief-atlas}
+
+\bibitem{wu2023omniobject3d}
+T. Wu, J. Zhang, X. Fu, Y. Wang, J. Ren, L. Pan, W. Wu, L. Yang, J. Wang, C. Qian,
+D. Lin, and Z. Liu,
+``OmniObject3D: Large-Vocabulary 3D Object Dataset for Realistic Perception,
+Reconstruction and Generation,''
+in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2023.
+\end{thebibliography}
+}
+
+\end{document}

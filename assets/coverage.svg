@@ -17,13 +17,12 @@
   <text x="133.05" y="62.90" font-size="5.25" fill="#1F3F60" font-weight="700">30</text>
   <text x="14.00" y="79.10" font-size="6.2" fill="#1F6968" font-weight="700">Industrial components</text>
   <rect x="106.00" y="71.50" width="278.35" height="10.20" rx="1.0" fill="#1F6968"/>
-  <text x="230.23" y="78.20" font-size="5.05" fill="#FFFFFF">industrial</text>
-  <text x="252.06" y="78.20" font-size="5.05" fill="#FFFFFF" font-weight="700">734</text>
+  <text x="235.06" y="78.20" font-size="5.05" fill="#FFFFFF">industrial</text>
   <text x="388.50" y="79.10" font-size="6.0" fill="#1E2D3D" font-weight="700">734</text>
   <text x="14.00" y="95.60" font-size="6.2" fill="#8F6208" font-weight="700">Tools and hardware</text>
   <rect x="106.00" y="88.00" width="14.93" height="10.20" rx="1.0" fill="#8F6208"/>
+  <text x="108.17" y="94.70" font-size="5.05" fill="#FFFFFF">tools</text>
   <text x="125.08" y="95.60" font-size="6.0" fill="#1E2D3D" font-weight="700">41</text>
-  <text x="134.97" y="95.60" font-size="5.4" fill="#596A73">(tools)</text>
   <text x="14.00" y="112.10" font-size="6.2" fill="#B28218" font-weight="700">Manipulation benchmarks</text>
   <rect x="106.00" y="104.50" width="61.31" height="10.20" rx="1.0" fill="#B28218"/>
   <text x="117.53" y="111.20" font-size="5.05" fill="#FFFFFF">manipulation</text>

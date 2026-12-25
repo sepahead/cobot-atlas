@@ -8,46 +8,51 @@
   </picture>
 </p>
 
-**A large-scale 3D mesh dataset for robot simulation, manipulation research, and embodied AI.**
+**A synthetic 3D mesh and Gaussian splat dataset for collaborative robot simulation, manipulation research, and embodied AI.**
 
 <p align="center">
 <a href="https://doi.org/10.57967/hf/9199"><img src="https://img.shields.io/badge/Dataset_DOI-10.57967%2Fhf%2F9199-FF6F00?style=flat-square&logo=huggingface&labelColor=FFE4B5" alt="Dataset DOI" height="28"></a>&nbsp;&nbsp;
 <a href="https://doi.org/10.5281/zenodo.20697491"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.20697491.svg" alt="Pipeline DOI" height="28"></a>
 </p>
 
-cobot-atlas provides 2,023 unique 3D meshes (glTF 2.0 Binary) spanning industrial components, geometric primitives, household items, YCB benchmark objects, robot hardware, and more — designed for collaborative robot simulation, VLA model training, and robotics benchmarking.
+`cobot-atlas` provides **2,024 glTF 2.0 Binary (GLB) meshes** and **4,048 paired 3D Gaussian splats** (`2,024` Niantic SPZ v2 + `2,024` PlayCanvas SOG v2; `2,023` manifest records across `31` categories, `1,936` distinct identifiers, ~38.8 GB total, MIT metadata license) spanning industrial components, geometric primitives, household items, YCB-inspired objects, robot hardware, and perception-robustness props for collaborative robot simulation, VLA training, real-time 3DGS viewers, and robotics benchmarking.
 
-## Dataset
+## Dataset (Hosted Exclusively on Hugging Face)
 
-The full dataset is hosted on Hugging Face:
+All 3D mesh binaries, Gaussian splats, and reference images live on Hugging Face — **no `.glb`, `.spz`, `.sog`, or raw mesh files are archived in Zenodo releases** (excluded via `.gitattributes` `export-ignore`, zero Git LFS):
 
-**[torusprime/cobot-atlas](https://huggingface.co/datasets/torusprime/cobot-atlas)** — 2,024 GLB files, 33.5 GB, MIT license.
+**[torusprime/cobot-atlas](https://huggingface.co/datasets/torusprime/cobot-atlas)** — 2,024 GLBs, 2,024 SPZ v2 splats, 2,024 SOG v2 splats, 972 reference PNGs, ~38.8 GB, MIT license.
 
-| Category | Count | Examples |
-|----------|------:|----------|
+- **DOI-pinned initial cloud deposit (`v1.0.0`):** revision [`425eef2`](https://huggingface.co/datasets/torusprime/cobot-atlas/commit/425eef202822dcbcdc52440b2c7f986cbd41d5dd) ([`10.57967/hf/9199`](https://doi.org/10.57967/hf/9199))
+- **Repaired + Gaussian splat release (`v1.1.0` on `main`):** GLB repair commit [`4c903b3`](https://huggingface.co/datasets/torusprime/cobot-atlas/commit/4c903b3738eb4c67b628f1d44d31f5d0b8be3443) (data tree `9ccf689`) — preserves all 2,024 GLB paths, cumulative HF downloads, and byte-identical `meshes.json`/`categories.json` while repairing **96 defective or misoriented object identifiers (`107` GLB files, `79` reference PNGs)** via 84 deterministic procedural PBR builders, 7 local Apple Silicon `Qwen-Image-2.1` → `TRELLIS.2-4B` reconstructions via [`relief-atlas`](https://github.com/sepahead/relief-atlas), and 5 debris-pruned/verified repairs, plus paired `.spz` (verified live in `@sparkjsdev/spark@2.4.0`) and `.sog` (verified live in `playcanvas@2.25.0` & `@sparkjsdev/spark@2.4.0`) Gaussian splats for all 2,024 meshes.
+
+| Category | Manifest Count | Examples |
+|----------|---------------:|----------|
 | Industrial | 734 | ICs, connectors, bearings, gears, motors, sensors, fasteners |
-| Primitives | 228 | Cubes, spheres, cylinders, cones, tori in various colors |
-| Household | 179 | Kitchen utensils, containers, bottles, furniture |
-| Manipulation | 163 | Stacking blocks, peg-in-hole, Hanoi tower, shape sorters |
-| Robotics | 88 | Robot arms, grippers, depth cameras, mobile bases |
-| YCB Objects | 72 | Mustard bottle, spam can, cracker box, bowls, cups |
+| Primitives | 227 | Cubes, spheres, cylinders, cones, tori in various colors |
+| Household | 179 | Kitchen utensils, containers, bottles, mugs, bowls, furniture |
+| Manipulation | 163 | Stacking blocks, peg-in-hole boards, Hanoi tower, shape sorters |
+| Robotics | 88 | Robot arms, parallel/dexterous grippers, depth cameras, mobile bases |
+| YCB-inspired | 72 | Mustard bottle, spam can, cracker box, bowls, cups |
 | Food | 66 | Fruits, vegetables, prepared items |
-| + 24 more | 493 | Fabric, tools, toys, vehicles, lab equipment, medical, art supplies |
-| **Total** | **2,024** | |
+| + 24 more | 494 | Fabric, tools, toys, vehicles, lab equipment, calibration, occluders, transparent solids |
+| **Total** | **2,023** | *+1 unlisted alternate (`primitives/red_cube/red_cube_hunyuan3d.glb`) = 2,024 GLB files* |
 
-The data tree holds 2,024 GLB files: the 2,023 meshes listed in `meshes.json` and one
-unlisted alternate model, `primitives/red_cube/red_cube_hunyuan3d.glb`. The 2,023 manifest
-records use 1,936 distinct identifiers, because some items appear in two categories.
+### How it works (online & local offline)
+
+<p align="center">
+  <img src="assets/pipeline.svg" width="860" alt="End-to-end cobot-atlas pipeline diagram showing object recipes and optional local AI prompt helper, three 3D creation paths (online cloud baseline, local exact geometry, local offline Apple Silicon AI), automatic checks plus optional AI visual inspector, and dual-format Hugging Face release (GLB meshes and paired SPZ/SOG Gaussian splats) separated from GitHub/Zenodo code.">
+</p>
 
 ### Representative meshes
 
 <p align="center">
-  <img src="assets/gallery.svg" width="860" alt="Forty-two cobot-atlas meshes rendered in a uniform studio view, six for each of seven robotics roles: robots and platforms, industrial components, tools, manipulation benchmarks, everyday objects, perception and calibration, and scenes and primitives.">
+  <img src="assets/gallery.svg" width="860" alt="Forty-two cobot-atlas meshes rendered in a uniform studio view from repaired revision 4c903b3 (v1.1.0), six for each of seven robotics roles: robots and platforms, industrial components, tools, manipulation benchmarks, everyday objects, perception and calibration, and scenes and primitives.">
 </p>
 
-Each mesh was downloaded from the DOI-pinned revision, checked against the SHA-256 of
-its Git LFS pointer, and rendered with three.js under the same light and camera. Each
-render is scaled to fill its tile, so sizes are not comparable between tiles.
+Each mesh was checked against its SHA-256 digest and rendered with three.js (`0.188.0`) under
+one uniform light rig and camera from repaired revision `4c903b3` (`v1.1.0`). Each render is scaled to
+fill its tile, so physical sizes are not comparable across tiles.
 
 ### Coverage for robotics tasks
 
@@ -56,58 +61,73 @@ render is scaled to fill its tile, so sizes are not comparable between tiles.
 </p>
 
 Task counts match categories and identifier prefixes, so one record can serve several
-tasks. The suggested additions name objects that the atlas does not yet contain.
+tasks. Suggested additions name object classes that the atlas does not yet contain.
 
-## This Repository
+## Repository Structure
 
-This repo contains the **generation pipeline** — scripts, manifests, and tools used to produce the dataset.
+This repository holds the **generation pipelines, manifests, tests, figures, and arXiv dataset descriptor** (no mesh binaries in releases):
 
 ```
-scripts/       — Mesh generation (fal.ai text-to-image → image-to-3D)
-manifests/     — Item definitions with prompts (10 manifest files)
-outputs/       — Generated meshes (GLB + reference PNG + metadata)
-docs/          — Documentation and prompt reference
+scripts/
+├── local/                 — Offline Apple Silicon pipeline (procedural PBR + Qwen/TRELLIS + oMLX Agentic QA)
+├── cloud/                 — Historical cloud-API batch scripts (initial deposit 425eef2)
+└── check_agent_index.py   — Agent index verification gate
+tests/                     — Offline unit tests for scripts/local/
+requirements-local.txt     — Exact Apple Silicon & omlx==0.8.9 runtime pins
+manifests/                 — Category generation manifests (frozen provenance)
+paper/                     — Ready-to-upload arXiv LaTeX descriptor & PDF figures
+assets/                    — Studio gallery & task-coverage SVGs and logos
+docs/                      — Documentation and prompt reference
 ```
 
-### Usage
+### Local Offline Pipeline (Apple Silicon + optional `omlx==0.8.9`)
+
+See [`scripts/local/README.md`](scripts/local/README.md) and [`requirements-local.txt`](requirements-local.txt) for exact environment pins (`omlx==0.8.9`, `Qwen4-35B-A3B-oQ4e-mtp`, `Qwen-Image-2.1`, `TRELLIS.2-4B`, `BiRefNet`, optional `chandra-ocr-2-8bit-mlx` & `LocateAnything-3B-bf16`).
 
 ```bash
-pip install fal-client requests
+# Preview deterministic route & prompt planning offline
+python3 scripts/local/run_local_pipeline.py \
+  --dry-run --ids calibration_charuco_board bell_jar gripper_shadow_hand
 
-# Generate meshes from manifests
-python scripts/generate_meshes.py
+# Build deterministic procedural PBR GLBs (calibration, occluders, markers, glass, dodecahedron)
+python3 scripts/local/procedural_builders.py \
+  --ids calibration_charuco_board bell_jar distractor_colorful \
+  --out-dir outputs_local/procedural
 
-# Verify outputs against manifests
-python scripts/verify_and_document.py
+# Optional: enable local oMLX LLM prompt planning & 3-stage Agentic Vision QA
+python3 scripts/local/run_local_pipeline.py \
+  --ids mug_tilted_red --prompt-mode hybrid --vlm-qa
+
+# Run offline unit tests
+python3 -m unittest discover -s tests -v
 ```
 
 ## Sister Project
 
-**[relief-atlas](https://github.com/sepahead/relief-atlas)** — 10,000+ meshes for disaster relief, humanitarian aid, and civil protection (Germany DRK/THW/Feuerwehr, EU Civil Protection, Ukraine recovery, global disaster response).
+**[relief-atlas](https://github.com/sepahead/relief-atlas)** — Local and cloud synthetic 3D pipeline (meshes & Gaussian splats) for disaster relief, humanitarian aid, and civil protection (Germany DRK/THW/Feuerwehr, EU Civil Protection, Ukraine recovery, global disaster response).
 
 ## Citation
 
-If you use cobot-atlas in your research, please cite:
-
-**Dataset:**
+**3D Mesh Dataset (Hugging Face):**
 
 ```bibtex
-@misc{sepehr_mahmoudian_2026,
-  author       = {Sepehr Mahmoudian},
-  title        = {cobot-atlas (Revision 425eef2)},
-  year         = 2026,
+@misc{mahmoudian2026cobotatlas,
+  author       = {Mahmoudian, Sepehr},
+  title        = {cobot-atlas: A Synthetic 3D Mesh Dataset for Collaborative Robot Simulation},
+  year         = {2026},
   url          = {https://huggingface.co/datasets/torusprime/cobot-atlas},
   doi          = {10.57967/hf/9199},
   publisher    = {Hugging Face}
 }
 ```
 
-**Generation pipeline:**
+**Generation Pipeline & Manifests (Zenodo Software Archive — zero GLB files):**
 
 ```bibtex
-@software{cobot_atlas_code_2026,
+@software{mahmoudian2026cobotatlas_code,
   author    = {Mahmoudian, Sepehr},
-  title     = {cobot-atlas: Generation Pipeline},
+  title     = {cobot-atlas: Generation Pipeline for a Synthetic 3D Mesh and Gaussian Splat Dataset for Collaborative Robot Simulation},
+  version   = {1.1.0},
   year      = {2026},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.20697491},

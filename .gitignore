@@ -31,3 +31,12 @@ venv/
 api_keys.txt
 fal_api_keys.txt
 *_keys.txt
+
+# Local pipeline outputs & LaTeX build artifacts
+outputs_local/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

@@ -1,0 +1,8 @@
+# Keep Zenodo / GitHub release archives strictly code, manifests, docs, figures, and paper source.
+# All 2,024 curated 3D meshes (GLB) and Gaussian splats (SPZ / SOG) are hosted exclusively on Hugging Face (doi:10.57967/hf/9199).
+outputs/ export-ignore
+outputs/** export-ignore
+*.glb export-ignore
+*.spz export-ignore
+*.sog export-ignore
+*.splat export-ignore

@@ -1,0 +1,28 @@
+# Exact reproducible local Apple Silicon dependencies for cobot-atlas
+# Tested on macOS (Apple Silicon MPS) with omlx==0.8.9
+#
+# Local oMLX server (install separately via `pip install omlx==0.8.9` or uv):
+#   omlx==0.8.9
+#   Default multimodal LLM/VLM checkpoint: Qwen4-35B-A3B-oQ4e-mtp
+#   Optional specialist checkpoints:       chandra-ocr-2-8bit-mlx, LocateAnything-3B-bf16
+#
+# Local image + 3D generation checkpoints (offline via HF_HUB_OFFLINE=1):
+#   Reference generation (Python 3.12.11): Qwen-Image-2.1 + BiRefNet
+#     torch==2.13.0, diffusers==0.41.0.dev0, transformers==5.18.0,
+#     pillow==12.3.0, scipy==1.18.0, numpy==2.5.2
+#   3D decode + procedural PBR (Python 3.11.13): TRELLIS.2-4B (1024_cascade)
+#     torch==2.12.0, trimesh==5.0.0, opencv-contrib-python==4.12.0,
+#     pillow==12.3.0, scipy==1.17.1, numpy==2.2.6
+#
+# Studio multi-angle turnaround renderer & Gaussian splat verification viewers:
+#   three==0.188.0 (tested 0.182.0..0.188.0), playwright==1.62.1 (Chromium)
+#   @sparkjsdev/spark==2.4.0 (verifies .spz v2 & .sog v2)
+#   playcanvas==2.25.0 (verifies .sog v2 native GSplatSogResource)
+#   spz (Niantic Python binding, github.com/nianticlabs/spz, SPZ v2 gzip export)
+
+# Core procedural PBR + geometry QA + Gaussian splat (.spz/.sog) + oMLX client:
+numpy>=2.2.0,<3.0
+scipy>=1.17.0,<2.0
+pillow>=12.0.0,<13.0
+trimesh>=5.0.0,<6.0
+opencv-contrib-python>=4.12.0,<5.0

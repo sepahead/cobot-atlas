@@ -1,122 +1,78 @@
-# cobot-atlas — 3D Mesh Generation for Robot Simulation
+# cobot-atlas — Documentation
 
-A comprehensive collection of tools, manifests, and generated 3D mesh assets for collaborative robot (cobot) simulation environments. Meshes are generated via [fal.ai](https://fal.ai) APIs using text-to-image and image-to-mesh pipelines.
+`cobot-atlas` is a synthetic 3D asset dataset of **2,024 glTF 2.0 Binary (GLB) meshes**
+and **4,048 paired 3D Gaussian splats** (`2,024` Niantic SPZ v2 + `2,024` PlayCanvas SOG v2;
+2,023 manifest records across 31 categories, 1,936 distinct object identifiers, ~38.8 GB
+total, MIT metadata license) hosted on Hugging Face
+([`torusprime/cobot-atlas`](https://huggingface.co/datasets/torusprime/cobot-atlas),
+DOI `10.57967/hf/9199`, release `v1.1.0`) for collaborative robot simulation, manipulation
+research, real-time 3DGS viewers, and embodied AI benchmarking.
+
+All 3D mesh and Gaussian splat binaries live exclusively on Hugging Face (zero Git LFS).
+This repository archives the generation pipelines, category manifests, automated tests,
+studio figures, and arXiv dataset descriptor (with `outputs/`, `*.glb`, `*.spz`, `*.sog`,
+and `*.splat` excluded from release archives via `.gitattributes`).
 
 ## Repository Structure
 
 ```
 cobot-atlas/
-├── docs/                    # Documentation
-│   ├── README.md            # This file
-│   └── PROMPTS_REFERENCE.md # Detailed prompt reference for all meshes
-├── scripts/                 # Mesh generation & management tools
-│   ├── generate_meshes.py           # Main mesh generator
-│   ├── generate_meshes_parallel.py  # Parallel batch generation
-│   ├── generate_meshes_robust.py    # Robust generation with retry logic
-│   ├── generate_meshes_supplement.py# Supplemental generation
-│   ├── batch_submit.py              # Batch submission
-│   ├── batch_submit_v2.py           # Batch submission v2
-│   ├── parallel_spawn.py            # Parallel spawn orchestrator
-│   ├── parallel_spawn_industrial.py # Industrial environment spawn
-│   ├── parallel_spawn_vla.py        # VLA environment spawn
-│   ├── create_industrial_manifest.py# Industrial manifest builder
-│   ├── check_progress.py            # Progress monitoring
-│   ├── verify_and_document.py       # Verification & documentation
-│   ├── extend_industrial_queue.py   # Extend industrial queue
-│   ├── monitor_progress.sh          # Shell progress monitor
-│   └── launch_swarm.sh              # Swarm launch script
-├── manifests/               # Mesh definition manifests
-│   ├── mesh_manifest.json                  # Core 23-mesh manifest
-│   ├── mesh_manifest_1000.json             # 1000-mesh scale manifest
-│   ├── mesh_manifest_combined.json         # Combined manifest
-│   ├── mesh_manifest_industrial.json       # Industrial environment meshes
-│   ├── mesh_manifest_vla_new.json          # VLA meshes
-│   ├── mesh_manifest_supplement.json       # Supplemental meshes
-│   ├── mesh_manifest_robotics_expanded.json# Expanded robotics meshes
-│   └── mesh_queue_supplement.json          # Supplemental queue
-└── outputs/                 # Generated mesh assets
-    ├── general/             # Core 23 meshes (pick-and-place, stacking, benchmarks)
-    ├── industrial/          # Industrial environment meshes
-    ├── robotics/            # Robotics meshes
-    ├── parallel/            # Parallel-generated meshes
-    ├── parallel_supplement/ # Parallel supplement meshes
-    ├── vla_new/             # VLA environment meshes
-    └── batch/               # Batch-generated meshes
+├── README.md                  # Dataset overview, figures, usage, and citation
+├── AGENTS.md                  # Repository operating contract
+├── agent-index.json           # Machine-readable repository index
+├── CITATION.cff               # Canonical citation metadata (ORCID + DOIs)
+├── .zenodo.json               # Zenodo software release metadata (zero mesh/splat binaries)
+├── .gitattributes             # Excludes outputs/, *.glb, *.spz, *.sog, *.splat (no Git LFS)
+├── requirements-local.txt     # Exact Apple Silicon + omlx==0.8.9 runtime pins
+├── assets/                    # Studio gallery & task-coverage SVGs and logos
+├── paper/                     # Ready-to-upload arXiv LaTeX descriptor & PDF figures
+├── docs/
+│   ├── README.md              # This file
+│   └── PROMPTS_REFERENCE.md   # Reference prompt catalog
+├── manifests/                 # Category generation manifests (frozen provenance)
+├── scripts/
+│   ├── check_agent_index.py   # Agent index validation gate
+│   ├── local/                 # Offline Apple Silicon pipeline (procedural + Qwen/TRELLIS + oMLX QA)
+│   └── cloud/                 # Historical cloud-API batch scripts (initial deposit 425eef2)
+├── tests/
+│   └── test_local_pipeline.py # Offline unit tests for scripts/local/
+└── outputs/                   # Frozen raw historical outputs (excluded from release zips)
 ```
 
-## Quick Start
+## Local Pipeline (Recommended)
+
+See [`../scripts/local/README.md`](../scripts/local/README.md) for the offline Apple Silicon
+workflow combining:
+- **84 deterministic procedural PBR object identifiers** (`procedural_builders.py` +
+  `procedural_repairs.py`: OpenCV-verified ChArUco/ArUco calibration targets, freestanding
+  occluders, beveled directional/zone markers, transmissive/frosted solids, maple alphabet
+  blocks `A–Z`, flat BGA packages, rounded dice, geometric primitives, blown-glass bell jar,
+  12-face beveled dodecahedron, smooth-normal Shadow Dexterous Hand, desktop calculator,
+  photograph print, heart pendant, and 5 mm green LED),
+- **Local neural synthesis** (`Qwen-Image-2.1` + `BiRefNet` → `TRELLIS.2-4B` `1024_cascade`),
+- **Deterministic regular-lattice Gaussian splat export** (`splat_export.py`: SPZ v2 gzip
+  verified in `@sparkjsdev/spark@2.4.0` + SOG v2 lossless WebP verified in
+  `playcanvas@2.25.0` and `@sparkjsdev/spark@2.4.0`),
+- **Autonomous long-running execution** (deterministic-by-default SHA-256 seeding with
+  auditable `--non-deterministic` opt-in, cross-category SHA-256 deduplication, zero-GPU
+  floating-debris pruning, QA-feedback prompt adaptation, and atomic checkpoints),
+- **Optional local `omlx==0.8.9` LLM prompt planner** (`--prompt-mode hybrid|llm`), and
+- **3-stage Agentic Vision + deterministic geometry QA** (`Qwen4-35B-A3B-oQ4e-mtp`,
+  plus optional `chandra-ocr-2-8bit-mlx` and `LocateAnything-3B-bf16` cross-checks).
 
 ```bash
-# 1. Place fal.ai API keys in a file (one per line)
-nano ~/.config/cobatlas/fal_api_keys.txt
+# Plan routes and prompts offline
+python3 scripts/local/run_local_pipeline.py \
+  --dry-run --ids calibration_charuco_board bell_jar gripper_shadow_hand
 
-# 2. Generate meshes
-python scripts/generate_meshes.py --keys-file ~/.config/cobatlas/fal_api_keys.txt
-
-# 3. Find generated meshes in outputs/<category>/<mesh_id>/
+# Run offline unit tests
+python3 -m unittest discover -s tests -v
 ```
 
-### Generation Methods
+## Historical Cloud Pipeline
 
-**Image-to-Mesh (default, recommended):** Two-step pipeline — generates a reference image via Flux then converts to 3D mesh via TripoSR. Produces higher quality results.
-
-**Text-to-Mesh (direct):** Single API call, faster and cheaper but lower quality.
-
-```bash
-python scripts/generate_meshes.py --method image_to_mesh
-python scripts/generate_meshes.py --method text_to_mesh
-```
-
-### Selective Generation
-
-```bash
-# Generate specific meshes only
-python scripts/generate_meshes.py --only "red_cube,blue_cylinder,ycb_mustard"
-
-# Skip certain meshes
-python scripts/generate_meshes.py --skip "tabletop_scene,franka_panda_gripper"
-
-# Preview without API calls
-python scripts/generate_meshes.py --dry-run
-```
-
-## Mesh Manifests
-
-Each manifest defines mesh properties:
-
-| Field | Description |
-|-------|-------------|
-| `id` | Unique identifier (used as filename) |
-| `category` | Type: manipulation_object, target_surface, ycb_object, etc. |
-| `dimensions` | Physical size for physics proxy |
-| `physics_proxy` | Collision shape: cuboid, cylinder, ball, convex_hull, trimesh |
-| `mass_kg` | Mass for physics simulation |
-| `material` | Material type for rendering hints |
-| `purpose` | Experiment or use case |
-| `text_prompt` | Prompt for text-to-mesh generation |
-| `image_prompt` | Prompt for image generation step |
-
-## Output Format
-
-Each generated mesh has its own subdirectory with:
-
-```
-outputs/<category>/<mesh_id>/
-├── <mesh_id>.glb           # 3D mesh (GLB format)
-└── <mesh_id>_reference.png # Reference image (image-to-mesh only)
-```
-
-## Recovery
-
-The generator saves progress after each mesh. To resume:
-
-```bash
-# Check progress
-cat outputs/<category>/generation_log.json | jq '.jobs[] | select(.status == "completed") | .mesh_id'
-
-# Re-run, skipping completed meshes
-python scripts/generate_meshes.py --skip "red_cube,blue_cube"
-```
+The cloud-hosted batch generation scripts used for initial deposit revision `425eef2` live
+in [`../scripts/cloud/`](../scripts/cloud/README.md).
 
 ## License
 

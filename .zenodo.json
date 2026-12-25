@@ -1,0 +1,44 @@
+{
+  "title": "cobot-atlas: Generation Pipeline for a Synthetic 3D Mesh and Gaussian Splat Dataset for Collaborative Robot Simulation",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.1.0",
+  "creators": [
+    {
+      "name": "Mahmoudian, Sepehr",
+      "orcid": "0000-0003-0884-9343"
+    }
+  ],
+  "description": "<p><strong>Generation pipeline, prompt manifests, verification tooling, and dataset-descriptor source only (zero 3D mesh/GLB or Gaussian splat files).</strong> All 2,024 curated glTF 2.0 Binary (GLB) 3D meshes and 4,048 paired Gaussian splat containers (2,024 SPZ v2 + 2,024 SOG v2; ~38.8 GB total, MIT License) are hosted exclusively on Hugging Face at <a href=\"https://huggingface.co/datasets/torusprime/cobot-atlas\">huggingface.co/datasets/torusprime/cobot-atlas</a> (Dataset DOI: <a href=\"https://doi.org/10.57967/hf/9199\">10.57967/hf/9199</a>).</p><p>This Zenodo software archive captures the cloud and local Apple Silicon generation scripts (<code>scripts/</code>, <code>scripts/local/</code>), deterministic PBR procedural builders (84 object identifiers), regular-lattice 2D-surfel Gaussian splat converter (<code>splat_export.py</code> verified against <code>@sparkjsdev/spark==2.4.0</code> and <code>playcanvas==2.25.0</code>), pinned local dependencies (<code>requirements-local.txt</code> with <code>omlx==0.8.9</code>, <code>Qwen4-35B-A3B-oQ4e-mtp</code>, <code>Qwen-Image-2.1</code>, and <code>TRELLIS.2-4B</code>), category manifests, offline unit tests, studio figures, and arXiv dataset-descriptor LaTeX source (<code>paper/</code>) for <code>cobot-atlas</code>. Version 1.1.0 updates repository metadata to <code>sepahead/cobot-atlas</code>, adds the offline local procedural + Agentic Vision QA + SPZ/SOG pipeline, excludes raw outputs, meshes, and splats via <code>.gitattributes</code> (<code>export-ignore</code>), records creator ORCID and Hugging Face dataset cross-links, and documents the 96-ID (107-GLB) full-dataset audit repairs and full-dataset Gaussian splat release on Hugging Face <code>v1.1.0</code>.</p>",
+  "keywords": [
+    "robotics",
+    "3d-meshes",
+    "gaussian-splatting",
+    "simulation",
+    "manipulation",
+    "embodied-ai",
+    "cobot",
+    "synthetic-data",
+    "benchmark",
+    "generation-pipeline"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.57967/hf/9199",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/torusprime/cobot-atlas",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://github.com/sepahead/cobot-atlas",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Code, manifests, docs, and figures only; zero mesh/GLB or splat files are archived here. All 2,024 curated GLB 3D meshes and 4,048 paired SPZ/SOG Gaussian splats live on Hugging Face (https://huggingface.co/datasets/torusprime/cobot-atlas, DOI 10.57967/hf/9199, v1.1.0)."
+}

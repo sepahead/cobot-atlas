@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468.0 292.0" width="468.0pt" height="292.0pt">
+  <title>cobot-atlas Dual-Format Pipeline (Online and Local Offline)</title>
+  <desc>Architecture diagram showing object descriptions, three 3D creation paths (online cloud, local exact geometry, local offline Apple Silicon AI), automatic and optional AI visual quality checks, and open dual-format release (GLB meshes and paired SPZ/SOG Gaussian splats on Hugging Face; code only on GitHub and Zenodo).</desc>
+  <style>text { font-family: "Source Sans Pro", "Helvetica Neue", Arial, sans-serif; }</style>
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="6.8" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0.8 1.2 L 7.2 4 L 0.8 6.8 z" fill="#1F3F60"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 8 8" refX="6.8" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0.8 1.2 L 7.2 4 L 0.8 6.8 z" fill="#1F6968"/>
+    </marker>
+    <marker id="arrGold" viewBox="0 0 8 8" refX="6.8" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0.8 1.2 L 7.2 4 L 0.8 6.8 z" fill="#8F6208"/>
+    </marker>
+    <clipPath id="clipP1"><rect x="109.00" y="60.00" width="127.00" height="46.50" rx="4.2"/></clipPath>
+    <clipPath id="clipP2"><rect x="109.00" y="113.50" width="127.00" height="49.50" rx="4.2"/></clipPath>
+    <clipPath id="clipP3"><rect x="109.00" y="170.00" width="127.00" height="52.50" rx="4.2"/></clipPath>
+    <clipPath id="clipHF"><rect x="358.00" y="60.00" width="98.00" height="123.0" rx="4.5"/></clipPath>
+  </defs>
+  <rect x="12.00" y="10.50" width="2.50" height="9.50" rx="1.2" fill="#B28218"/>
+  <text x="19.50" y="18.20" font-size="7.4" fill="#8F6208" font-weight="700" letter-spacing="0.55">COBOT-ATLAS · HOW 3D MESHES &amp; GAUSSIAN SPLATS ARE BUILT</text>
+  <text x="12.00" y="29.50" font-size="6.0" fill="#596A73">Online cloud baseline (v1.0.0) plus offline Apple Silicon repairs, automated quality checks, and dual-format packaging (v1.1.0).</text>
+  <rect x="338.00" y="11.00" width="12.00" height="7.50" rx="2.0" fill="#F3F6FA" stroke="#1F3F60" stroke-width="0.75"/>
+  <text x="353.50" y="16.80" font-size="5.5" fill="#334454" font-weight="600">Core step</text>
+  <rect x="392.00" y="11.00" width="12.00" height="7.50" rx="2.0" fill="#FFFDF6" stroke="#B28218" stroke-width="0.75" stroke-dasharray="2.4,1.6"/>
+  <text x="407.50" y="16.80" font-size="5.5" fill="#8F6208" font-weight="600">Optional path</text>
+  <circle cx="17.50" cy="44.50" r="5.5" fill="#1F3F60"/>
+  <text x="17.50" y="46.70" font-size="6.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+  <text x="26.50" y="46.70" font-size="6.3" fill="#1F3F60" font-weight="700" letter-spacing="0.45">OBJECT RECIPES</text>
+  <line x1="12.00" y1="53.00" x2="96.00" y2="53.00" stroke="#D2E0E2" stroke-width="0.6"/>
+  <circle cx="114.50" cy="44.50" r="5.5" fill="#1F6968"/>
+  <text x="114.50" y="46.70" font-size="6.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+  <text x="123.50" y="46.70" font-size="6.3" fill="#1F6968" font-weight="700" letter-spacing="0.45">3D CREATION PATHS</text>
+  <line x1="109.00" y1="53.00" x2="236.00" y2="53.00" stroke="#D2E0E2" stroke-width="0.6"/>
+  <circle cx="254.50" cy="44.50" r="5.5" fill="#8F6208"/>
+  <text x="254.50" y="46.70" font-size="6.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+  <text x="263.50" y="46.70" font-size="6.3" fill="#8F6208" font-weight="700" letter-spacing="0.45">QUALITY &amp; HEALING</text>
+  <line x1="249.00" y1="53.00" x2="345.00" y2="53.00" stroke="#D2E0E2" stroke-width="0.6"/>
+  <circle cx="363.50" cy="44.50" r="5.5" fill="#1F3F60"/>
+  <text x="363.50" y="46.70" font-size="6.0" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+  <text x="372.50" y="46.70" font-size="6.3" fill="#1F3F60" font-weight="700" letter-spacing="0.45">OPEN RELEASE</text>
+  <line x1="358.00" y1="53.00" x2="456.00" y2="53.00" stroke="#D2E0E2" stroke-width="0.6"/>
+  <rect x="12.00" y="60.00" width="84.00" height="74.00" rx="4.5" fill="#F3F6FA" stroke="#1F3F60" stroke-width="0.85"/>
+  <text x="19.00" y="73.50" font-size="6.8" fill="#1F3F60" font-weight="700">Object Catalog</text>
+  <text x="19.00" y="83.50" font-size="5.7" fill="#334454" font-weight="600">31 robotics categories</text>
+  <text x="19.00" y="94.00" font-size="5.5" fill="#596A73">2,023 structured item</text>
+  <text x="19.00" y="102.20" font-size="5.5" fill="#596A73">descriptions specifying</text>
+  <text x="19.00" y="110.40" font-size="5.5" fill="#596A73">object role, shape,</text>
+  <text x="19.00" y="118.60" font-size="5.5" fill="#596A73">materials, and pose.</text>
+  <rect x="12.00" y="149.00" width="84.00" height="67.00" rx="4.5" fill="#FFFDF6" stroke="#B28218" stroke-width="0.85" stroke-dasharray="3.0,2.0"/>
+  <rect x="19.00" y="155.50" width="28.38" height="9.20" rx="4.6" fill="#F7EBD0" stroke="#B28218" stroke-width="0.5"/>
+  <text x="33.19" y="161.90" font-size="4.6" fill="#8F6208" font-weight="700" text-anchor="middle">OPTIONAL</text>
+  <text x="19.00" y="174.50" font-size="6.2" fill="#8F6208" font-weight="700">Local AI Prompt Helper</text>
+  <text x="19.00" y="184.00" font-size="5.4" fill="#334454">Refines tricky prompts</text>
+  <text x="19.00" y="191.80" font-size="5.4" fill="#334454">offline via oMLX</text>
+  <text x="19.00" y="199.60" font-size="5.4" fill="#334454">(Qwen4-35B) while</text>
+  <text x="19.00" y="207.40" font-size="5.4" fill="#334454">keeping clear defaults.</text>
+  <path d="M 54.0 149.0 L 54.0 136.2" fill="none" stroke="#8F6208" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.4,1.8" marker-end="url(#arrGold)"/>
+  <rect x="109.00" y="60.00" width="127.00" height="46.50" rx="4.2" fill="#FAFAF7"/>
+  <rect x="109.00" y="60.00" width="3.60" height="46.50" rx="0.0" fill="#1F3F60" clip-path="url(#clipP1)"/>
+  <rect x="109.00" y="60.00" width="127.00" height="46.50" rx="4.2" fill="none" stroke="#1F3F60" stroke-width="0.75"/>
+  <text x="118.00" y="72.50" font-size="6.5" fill="#1F3F60" font-weight="700">A · Online Cloud Build</text>
+  <rect x="206.00" y="65.00" width="19.80" height="9.20" rx="4.6" fill="#DCE6F0"/>
+  <text x="215.90" y="71.40" font-size="4.6" fill="#1F3F60" font-weight="700" text-anchor="middle">v1.0.0</text>
+  <text x="118.00" y="82.80" font-size="5.4" fill="#334454">Cloud text-to-image + 3D models</text>
+  <text x="118.00" y="90.80" font-size="5.4" fill="#334454">built the initial 2,024-mesh base</text>
+  <text x="118.00" y="98.80" font-size="5.4" fill="#334454">(pinned DOI 10.57967/hf/9199).</text>
+  <rect x="109.00" y="113.50" width="127.00" height="49.50" rx="4.2" fill="#FDF9EE"/>
+  <rect x="109.00" y="113.50" width="3.60" height="49.50" rx="0.0" fill="#B28218" clip-path="url(#clipP2)"/>
+  <rect x="109.00" y="113.50" width="127.00" height="49.50" rx="4.2" fill="none" stroke="#B28218" stroke-width="0.8"/>
+  <text x="118.00" y="126.00" font-size="6.5" fill="#8F6208" font-weight="700">B · Local Exact Geometry</text>
+  <rect x="206.00" y="118.50" width="19.80" height="9.20" rx="4.6" fill="#F7EBD0"/>
+  <text x="215.90" y="124.90" font-size="4.6" fill="#8F6208" font-weight="700" text-anchor="middle">v1.1.0</text>
+  <text x="118.00" y="136.30" font-size="5.4" fill="#334454">Code-built precision 3D shapes</text>
+  <text x="118.00" y="144.30" font-size="5.4" fill="#334454">for 84 repaired IDs: calibration</text>
+  <text x="118.00" y="152.30" font-size="5.4" fill="#334454">boards, blocks, glass &amp; robot hand.</text>
+  <rect x="109.00" y="170.00" width="127.00" height="52.50" rx="4.2" fill="#F1F8F7"/>
+  <rect x="109.00" y="170.00" width="3.60" height="52.50" rx="0.0" fill="#1F6968" clip-path="url(#clipP3)"/>
+  <rect x="109.00" y="170.00" width="127.00" height="52.50" rx="4.2" fill="none" stroke="#1F6968" stroke-width="0.85"/>
+  <text x="118.00" y="182.50" font-size="6.5" fill="#1F6968" font-weight="700">C · Local Offline AI</text>
+  <rect x="189.50" y="175.00" width="33.63" height="9.20" rx="4.6" fill="#D7EAE9"/>
+  <text x="206.31" y="181.40" font-size="4.6" fill="#1F6968" font-weight="700" text-anchor="middle">Apple Silicon</text>
+  <text x="118.00" y="192.50" font-size="5.4" fill="#334454">Studio cutout image → 3D mesh</text>
+  <text x="118.00" y="200.10" font-size="5.4" fill="#334454">on-device via relief-atlas</text>
+  <text x="118.00" y="207.70" font-size="5.4" fill="#334454">(Qwen-Image-2.1 + BiRefNet →</text>
+  <text x="118.00" y="215.30" font-size="5.4" fill="#334454">TRELLIS.2-4B; 7 complex repairs).</text>
+  <rect x="109.00" y="230.00" width="127.00" height="18.00" rx="3.2" fill="#F5F7F8" stroke="#D2E0E2" stroke-width="0.6"/>
+  <text x="172.50" y="237.80" font-size="5.15" fill="#1E2D3D" font-weight="700" text-anchor="middle">Reproducible by default (fixed seeds)</text>
+  <text x="172.50" y="244.80" font-size="4.95" fill="#596A73" font-weight="400" text-anchor="middle">Optional random mode still logs exact seed</text>
+  <rect x="249.00" y="60.00" width="96.00" height="77.00" rx="4.5" fill="#F1F8F7" stroke="#1F6968" stroke-width="0.85"/>
+  <text x="256.00" y="73.50" font-size="6.6" fill="#1F6968" font-weight="700">Automatic Checks</text>
+  <circle cx="257.50" cy="82.80" r="1.15" fill="#1F6968"/>
+  <text x="261.20" y="84.50" font-size="5.3" fill="#334454">Flat upright resting base</text>
+  <circle cx="257.50" cy="91.00" r="1.15" fill="#1F6968"/>
+  <text x="261.20" y="92.70" font-size="5.3" fill="#334454">Clean surfaces &amp; scale</text>
+  <circle cx="257.50" cy="99.20" r="1.15" fill="#1F6968"/>
+  <text x="261.20" y="100.90" font-size="5.3" fill="#334454">Readable calibration codes</text>
+  <circle cx="257.50" cy="107.40" r="1.15" fill="#1F6968"/>
+  <text x="261.20" y="109.10" font-size="5.3" fill="#334454">Auto-removes loose floating</text>
+  <text x="261.20" y="117.30" font-size="5.3" fill="#334454">debris before any retry</text>
+  <circle cx="257.50" cy="123.80" r="1.15" fill="#1F6968"/>
+  <text x="261.20" y="125.50" font-size="5.3" fill="#334454">Reuses verified duplicates</text>
+  <rect x="249.00" y="149.00" width="96.00" height="67.00" rx="4.5" fill="#FFFDF6" stroke="#B28218" stroke-width="0.85" stroke-dasharray="3.0,2.0"/>
+  <rect x="256.00" y="155.50" width="28.38" height="9.20" rx="4.6" fill="#F7EBD0" stroke="#B28218" stroke-width="0.5"/>
+  <text x="270.19" y="161.90" font-size="4.6" fill="#8F6208" font-weight="700" text-anchor="middle">OPTIONAL</text>
+  <text x="256.00" y="174.00" font-size="6.2" fill="#8F6208" font-weight="700">AI Visual Inspector</text>
+  <text x="256.00" y="183.50" font-size="5.35" fill="#334454">Checks 6 camera angles</text>
+  <text x="256.00" y="191.30" font-size="5.35" fill="#334454">via oMLX, zooms 2× on</text>
+  <text x="256.00" y="199.10" font-size="5.35" fill="#334454">flaws, and optionally</text>
+  <text x="256.00" y="206.90" font-size="5.35" fill="#334454">verifies text &amp; parts.</text>
+  <path d="M 297.0 137.0 L 297.0 147.5" fill="none" stroke="#8F6208" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.4,1.8" marker-end="url(#arrGold)"/>
+  <rect x="358.00" y="60.00" width="98.00" height="123.00" rx="4.5" fill="#FAFAF7"/>
+  <rect x="358.00" y="60.00" width="98.00" height="15.50" rx="0.0" fill="#1F3F60" clip-path="url(#clipHF)"/>
+  <rect x="358.00" y="60.00" width="98.00" height="123.00" rx="4.5" fill="none" stroke="#1F3F60" stroke-width="0.95"/>
+  <text x="407.00" y="70.40" font-size="5.8" fill="#FFFFFF" font-weight="700" text-anchor="middle" letter-spacing="0.35">HUGGING FACE · v1.1.0</text>
+  <rect x="363.50" y="81.00" width="87.00" height="34.00" rx="3.2" fill="#F3F6FA" stroke="#DCE6F0" stroke-width="0.7"/>
+  <text x="368.50" y="91.50" font-size="6.0" fill="#1F3F60" font-weight="700">3D Meshes (.glb)</text>
+  <text x="368.50" y="100.50" font-size="5.3" fill="#1E2D3D" font-weight="600">2,024 files (~33.5 GB)</text>
+  <text x="368.50" y="109.00" font-size="5.15" fill="#596A73">For physics simulators</text>
+  <path d="M 382.0 115.0 L 382.0 125.5" fill="none" stroke="#1F6968" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrTeal)"/>
+  <text x="387.00" y="122.30" font-size="4.85" fill="#1F6968" font-weight="600">mesh → splat export</text>
+  <rect x="363.50" y="127.50" width="87.00" height="39.00" rx="3.2" fill="#F1F8F7" stroke="#D7EAE9" stroke-width="0.75"/>
+  <text x="368.50" y="137.80" font-size="6.0" fill="#1F6968" font-weight="700">3D Gaussian Splats</text>
+  <text x="368.50" y="146.70" font-size="5.3" fill="#1E2D3D" font-weight="600">2,024 .spz + 2,024 .sog</text>
+  <text x="368.50" y="155.10" font-size="5.15" fill="#596A73">Fast web &amp; neural viewers</text>
+  <text x="368.50" y="162.50" font-size="4.85" fill="#1F6968">(SparkJS 2.4 &amp; PlayCanvas)</text>
+  <text x="407.00" y="177.20" font-size="5.0" fill="#596A73" font-weight="600" text-anchor="middle">+ 972 PNGs · ~38.8 GB · MIT</text>
+  <rect x="358.00" y="193.00" width="98.00" height="47.00" rx="4.5" fill="#FAFAF7" stroke="#D2E0E2" stroke-width="0.85"/>
+  <text x="365.00" y="205.00" font-size="6.1" fill="#1E2D3D" font-weight="700">GitHub &amp; Zenodo</text>
+  <text x="365.00" y="215.00" font-size="5.2" fill="#596A73">Code, prompts, tests &amp;</text>
+  <text x="365.00" y="222.80" font-size="5.2" fill="#596A73">paper only (zero meshes</text>
+  <text x="365.00" y="230.60" font-size="5.2" fill="#596A73">or splats · no Git LFS).</text>
+  <path d="M 96.0 97.0 L 102.0 97.0" fill="none" stroke="#1F3F60" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 102.0 83.2 L 102.0 196.2" fill="none" stroke="#1F3F60" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 102.0 83.2 L 107.5 83.2" fill="none" stroke="#1F3F60" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <path d="M 102.0 138.2 L 107.5 138.2" fill="none" stroke="#8F6208" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrGold)"/>
+  <path d="M 102.0 196.2 L 107.5 196.2" fill="none" stroke="#1F6968" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrTeal)"/>
+  <path d="M 236.0 83.2 L 242.0 83.2" fill="none" stroke="#1F3F60" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 236.0 138.2 L 242.0 138.2" fill="none" stroke="#8F6208" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 236.0 196.2 L 242.0 196.2" fill="none" stroke="#1F6968" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 242.0 83.2 L 242.0 196.2" fill="none" stroke="#1F6968" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 242.0 98.5 L 247.5 98.5" fill="none" stroke="#1F6968" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrTeal)"/>
+  <path d="M 345.0 98.5 L 356.5 98.5" fill="none" stroke="#1F6968" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrTeal)"/>
+  <text x="351.50" y="95.00" font-size="4.9" fill="#1F6968" font-weight="700" text-anchor="middle">Pass</text>
+  <path d="M 297.0 216.0 L 297.0 257.5 Q 297.0 261.5 293.0 261.5 L 176.5 261.5 Q 172.5 261.5 172.5 257.5 L 172.5 250.0" fill="none" stroke="#8F6208" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.0,2.0" marker-end="url(#arrGold)"/>
+  <rect x="194.85" y="256.30" width="79.81" height="10.40" rx="5.2" fill="#FFFFFF" stroke="#B28218" stroke-width="0.55"/>
+  <text x="234.75" y="263.30" font-size="5.1" fill="#8F6208" font-weight="700" text-anchor="middle">If flawed: adapt prompt &amp; retry</text>
+  <line x1="12.0" y1="274.0" x2="456.0" y2="274.0" stroke="#D2E0E2" stroke-width="0.55"/>
+  <text x="12.00" y="284.20" font-size="5.1" fill="#596A73">Data lives exclusively on Hugging Face (torusprime/cobot-atlas, DOI 10.57967/hf/9199, v1.1.0); code &amp; manifests on Zenodo (concept DOI 10.5281/zenodo.20697491).</text>
+</svg>

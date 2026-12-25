@@ -83,7 +83,7 @@ python scripts/verify_and_document.py
 
 ## Sister Project
 
-**[relief-atlas](https://github.com/sepehrmn/relief-atlas)** — 10,000+ meshes for disaster relief, humanitarian aid, and civil protection (Germany DRK/THW/Feuerwehr, EU Civil Protection, Ukraine recovery, global disaster response).
+**[relief-atlas](https://github.com/sepahead/relief-atlas)** — 10,000+ meshes for disaster relief, humanitarian aid, and civil protection (Germany DRK/THW/Feuerwehr, EU Civil Protection, Ukraine recovery, global disaster response).
 
 ## Citation
 

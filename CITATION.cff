@@ -9,7 +9,7 @@ authors:
 year: 2026
 doi: "10.5281/zenodo.20697491"
 license: MIT
-repository-code: "https://github.com/sepehrmn/cobot-atlas"
+repository-code: "https://github.com/sepahead/cobot-atlas"
 url: "https://huggingface.co/datasets/torusprime/cobot-atlas"
 abstract: >
   A comprehensive, curated collection of 2,023 unique 3D meshes

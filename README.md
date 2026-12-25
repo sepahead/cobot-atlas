@@ -12,7 +12,8 @@
 
 <p align="center">
 <a href="https://doi.org/10.57967/hf/9199"><img src="https://img.shields.io/badge/Dataset_DOI-10.57967%2Fhf%2F9199-FF6F00?style=flat-square&logo=huggingface&labelColor=FFE4B5" alt="Dataset DOI" height="28"></a>&nbsp;&nbsp;
-<a href="https://doi.org/10.5281/zenodo.20697491"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.20697491.svg" alt="Pipeline DOI" height="28"></a>
+<a href="https://doi.org/10.5281/zenodo.25641695"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25641695.svg" alt="Pipeline v1.1.0 DOI" height="28"></a>&nbsp;&nbsp;
+<a href="https://doi.org/10.5281/zenodo.20697491"><img src="https://img.shields.io/badge/Zenodo_Concept_DOI-10.5281%2Fzenodo.20697491-1E5F74?style=flat-square" alt="Zenodo Concept DOI" height="28"></a>
 </p>
 
 `cobot-atlas` provides **2,024 glTF 2.0 Binary (GLB) meshes** and **4,048 paired 3D Gaussian splats** (`2,024` Niantic SPZ v2 + `2,024` PlayCanvas SOG v2; `2,023` manifest records across `31` categories, `1,936` distinct identifiers, ~38.8 GB total, MIT metadata license) spanning industrial components, geometric primitives, household items, YCB-inspired objects, robot hardware, and perception-robustness props for collaborative robot simulation, VLA training, real-time 3DGS viewers, and robotics benchmarking.
@@ -24,7 +25,7 @@ All 3D mesh binaries, Gaussian splats, and reference images live on Hugging Face
 **[torusprime/cobot-atlas](https://huggingface.co/datasets/torusprime/cobot-atlas)** — 2,024 GLBs, 2,024 SPZ v2 splats, 2,024 SOG v2 splats, 972 reference PNGs, ~38.8 GB, MIT license.
 
 - **DOI-pinned initial cloud deposit (`v1.0.0`):** revision [`425eef2`](https://huggingface.co/datasets/torusprime/cobot-atlas/commit/425eef202822dcbcdc52440b2c7f986cbd41d5dd) ([`10.57967/hf/9199`](https://doi.org/10.57967/hf/9199))
-- **Repaired + Gaussian splat release (`v1.1.0` on `main`):** GLB repair commit [`4c903b3`](https://huggingface.co/datasets/torusprime/cobot-atlas/commit/4c903b3738eb4c67b628f1d44d31f5d0b8be3443) (data tree `9ccf689`) — preserves all 2,024 GLB paths, cumulative HF downloads, and byte-identical `meshes.json`/`categories.json` while repairing **96 defective or misoriented object identifiers (`107` GLB files, `79` reference PNGs)** via 84 deterministic procedural PBR builders, 7 local Apple Silicon `Qwen-Image-2.1` → `TRELLIS.2-4B` reconstructions via [`relief-atlas`](https://github.com/sepahead/relief-atlas), and 5 debris-pruned/verified repairs, plus paired `.spz` (verified live in `@sparkjsdev/spark@2.4.0`) and `.sog` (verified live in `playcanvas@2.25.0` & `@sparkjsdev/spark@2.4.0`) Gaussian splats for all 2,024 meshes.
+- **Repaired + Gaussian splat release (`v1.1.0` on `main`, revision [`421ddaf`](https://huggingface.co/datasets/torusprime/cobot-atlas/commit/421ddaf4148c6645c04de90fd5c91f6b7a338e4e)):** GLB repair commit [`4c903b3`](https://huggingface.co/datasets/torusprime/cobot-atlas/commit/4c903b3738eb4c67b628f1d44d31f5d0b8be3443) (data tree `9ccf689`) — preserves all 2,024 GLB paths, cumulative HF downloads, and byte-identical `meshes.json` while repairing **96 defective or misoriented object identifiers (`107` GLB files, `79` reference PNGs)** via 84 deterministic procedural PBR builders, 7 local Apple Silicon `Qwen-Image-2.1` → `TRELLIS.2-4B` reconstructions via [`relief-atlas`](https://github.com/sepahead/relief-atlas), and 5 debris-pruned/verified repairs, plus paired `.spz` (verified live in `@sparkjsdev/spark@2.4.0`) and `.sog` (verified live in `playcanvas@2.25.0` & `@sparkjsdev/spark@2.4.0`) Gaussian splats for all 2,024 meshes.
 
 | Category | Manifest Count | Examples |
 |----------|---------------:|----------|
@@ -130,10 +131,11 @@ python3 -m unittest discover -s tests -v
   version   = {1.1.0},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.20697491},
-  url       = {https://doi.org/10.5281/zenodo.20697491}
+  doi       = {10.5281/zenodo.25641695},
+  url       = {https://doi.org/10.5281/zenodo.25641695}
 }
 ```
+*(All-versions Zenodo concept DOI: `10.5281/zenodo.20697491`.)*
 
 ## License
 

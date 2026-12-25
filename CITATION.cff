@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below."
-title: "cobot-atlas: A Large-Scale 3D Mesh Dataset for Robot Simulation"
+title: "cobot-atlas: A Synthetic 3D Mesh Dataset for Collaborative Robot Simulation"
 type: dataset
 authors:
   - family-names: Mahmoudian

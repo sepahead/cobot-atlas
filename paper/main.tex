@@ -39,31 +39,32 @@
 \maketitle
 
 \begin{abstract}
-Collaborative robot (cobot) manipulation research requires 3D assets spanning industrial
-hardware, robot end-effectors, everyday household items, and perception-robustness props.
-Existing collections either scan limited household inventories or aggregate broad
-computer-graphics models without uniform robotics packaging or paired neural-rendering
-representations. This paper documents \texttt{cobot-atlas}, an open synthetic 3D dataset of
-2{,}024 glTF 2.0 Binary (GLB) meshes paired one-to-one with 4{,}048 compact 3D Gaussian
-splat containers (2{,}024 Niantic SPZ~v2 and 2{,}024 PlayCanvas SOG~v2 files;
-$\sim$38.8\,GB total, MIT metadata license). Organized across 31 categories, the collection
-comprises 2{,}023 manifest records, 1{,}936 distinct object identifiers, and 972 reference
-images (967 linked by manifest rows). The initial cloud-generated deposit is pinned on
-Hugging Face under DOI \href{https://doi.org/10.57967/hf/9199}{10.57967/hf/9199} (revision
-\texttt{425eef2}). Release \texttt{v1.1.0} on the same Hugging Face dataset keeps all
-2{,}024 GLB paths and manifest schemas intact while repairing 96 defective or misoriented
-object identifiers (107 GLB files and 79 reference images) via deterministic procedural PBR
-geometry, offline Apple Silicon \texttt{Qwen-Image-2.1}-to-\texttt{TRELLIS.2-4B}
-reconstruction through \texttt{relief-atlas}, and automated floating-debris pruning,
-together with full-dataset \texttt{.spz} and \texttt{.sog} Gaussian splats verified live in
-SparkJS and PlayCanvas. All 3D meshes and Gaussian splats are hosted exclusively on Hugging
-Face; the online and local generation pipelines, prompt manifests, unit tests, and
-descriptor source are archived separately on Zenodo without binary assets (version 1.1.0
-DOI \href{https://doi.org/10.5281/zenodo.25641695}{10.5281/zenodo.25641695}; concept DOI
-\href{https://doi.org/10.5281/zenodo.20697491}{10.5281/zenodo.20697491}).
-This descriptor presents the motivation, related collections, online and local generation
-workflows, dual-format conversion, intended uses, task coverage, file structure, and
-limitations.
+Collaborative robot (cobot) manipulation research requires diverse 3D object assets
+spanning industrial hardware, robot end-effectors, everyday household items, and
+perception-robustness props. Existing collections either scan limited household
+inventories or aggregate broad computer-graphics models without uniform robotics packaging
+or native 3D Gaussian splatting support. This paper documents \texttt{cobot-atlas}
+(\texttt{v1.1.0}), an open synthetic 3D asset dataset of 2{,}024 objects across 31 robotics
+categories ($\sim$38.8\,GB total, MIT metadata license), indexed by 2{,}023 manifest
+records (1{,}936 distinct object identifiers, as 87 objects belong to two categories, plus
+one unlisted alternate model) and 972 studio reference images (967 linked by manifest rows).
+Every object uses a uniform right-handed Y-up coordinate frame at unit scale and ships in
+three aligned files: one glTF 2.0 Binary (\texttt{.glb}) mesh for physics simulators, plus
+\emph{both} a Niantic SPZ~v2 (\texttt{.spz}) and a PlayCanvas SOG~v2 (\texttt{.sog}) 3D
+Gaussian splat (2{,}024 files in each format) so every asset loads natively without
+conversion in SparkJS and PlayCanvas. Assets are produced through a hybrid workflow
+combining cloud text-to-image and image-to-3D generation, deterministic procedural PBR
+geometry for precision targets and parts, and an offline Apple Silicon
+\texttt{Qwen-Image-2.1}-to-\texttt{TRELLIS.2-4B} pipeline via \texttt{relief-atlas} with
+automated geometry checks and optional local visual inspection. All 3D meshes and Gaussian
+splats live exclusively on Hugging Face (DOI
+\href{https://doi.org/10.57967/hf/9199}{10.57967/hf/9199}); the online and local generation
+pipelines, prompt manifests, unit tests, and descriptor source are archived separately on
+Zenodo without binary assets (DOI
+\href{https://doi.org/10.5281/zenodo.25641695}{10.5281/zenodo.25641695}; concept DOI
+\href{https://doi.org/10.5281/zenodo.20697491}{10.5281/zenodo.20697491}). This descriptor
+presents the motivation, related collections, online and local generation workflows,
+dual-format splat conversion, intended uses, task coverage, file structure, and limitations.
 \end{abstract}
 
 \section{Introduction and Motivation}
@@ -125,7 +126,7 @@ OmniObject3D~\cite{wu2023omniobject3d} & Real scans & 6{,}000 objects, 190 categ
 ShapeNet~\cite{chang2015shapenet} & CAD models & Over 3{,}000{,}000 indexed models & Graphics and general 3D vision \\
 Objaverse~\cite{deitke2023objaverse} & Artist-made 3D models & Over 800{,}000 objects & General 3D vision and generation \\
 \midrule
-cobot-atlas (this work) & Synthetic (cloud + local/procedural) & 2{,}024 GLBs + 4{,}048 splats, 31 categories & Cobot manipulation, perception props, and 3DGS \\
+cobot-atlas (this work) & Synthetic (cloud + local/procedural) & 2{,}024 objects (GLB + SPZ \& SOG each), 31 categories & Cobot manipulation, perception props, and 3DGS \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -285,9 +286,10 @@ in-plane radius from local triangle area ($1.42\times$ overlap) with thin normal
 ($0.04\times$ radius), samples PBR textures, and bakes neutral studio irradiance so object
 curvature reads cleanly in unlit 3DGS viewers.
 
-Because real-time WebGL engines adopt different native splat containers, \texttt{v1.1.0}
-ships \textbf{both} compact production formats for all 2{,}024 objects (4{,}048 files,
-5.28\,GB total, zero conversion failures):
+Because real-time WebGL engines support different native splat containers, \texttt{v1.1.0}
+does \emph{not} split the dataset across formats; instead, \textbf{every single one of the
+2{,}024 objects ships in both formats} (2{,}024 \texttt{.spz} files and 2{,}024
+\texttt{.sog} files; 5.28\,GB total, zero conversion failures):
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Niantic SPZ~v2 (\texttt{<mesh\_name>.spz}, 2{,}024 files, 2.92\,GB):}
@@ -381,11 +383,11 @@ mesh is checked against its SHA-256 digest before rendering and pairs directly w
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=0.86\textwidth]{figures/gallery.pdf}
-  \caption{Forty-two representative objects from \texttt{cobot-atlas} (revision
-    \texttt{4c903b3} / \texttt{v1.1.0}), six for each of seven robotics roles. Each mesh is
-    scaled to fill its tile under a uniform studio camera, so relative physical sizes are
-    not comparable across tiles. Every shown mesh pairs with \texttt{.spz} and \texttt{.sog}
-    Gaussian splats.}
+  \caption{Forty-two representative objects from \texttt{cobot-atlas} (\texttt{v1.1.0},
+    revision \texttt{421ddaf}), six for each of seven robotics roles. Each mesh is scaled
+    to fill its tile under a uniform studio camera, so relative physical sizes are not
+    comparable across tiles. Every shown object ships as a \texttt{.glb} mesh together with
+    both \texttt{.spz} and \texttt{.sog} Gaussian splats.}
   \label{fig:gallery}
 \end{figure}
 
@@ -454,7 +456,7 @@ properties of the release.
 Property & Value \\
 \midrule
 Mesh format & GLB (glTF 2.0 Binary), 2{,}024 files ($\sim$33.5\,GB) \\
-Gaussian splat formats & SPZ~v2 gzip (2{,}024 files, 2.92\,GB) + SOG~v2 WebP (2{,}024 files, 2.36\,GB) \\
+Gaussian splats (both per object) & SPZ~v2 gzip (all 2{,}024 objects, 2.92\,GB) + SOG~v2 WebP (all 2{,}024 objects, 2.36\,GB) \\
 Verified splat viewers & \texttt{@sparkjsdev/spark}~2.4.0 (\texttt{.spz}, \texttt{.sog}); \texttt{playcanvas}~2.25.0 (\texttt{.sog}) \\
 Coordinate system & Y-up, right-handed (RUB for GLB, SPZ~v2, and SOG~v2) \\
 Scale & Unit-normalized ($\sim$1 unit maximum bounding extent) \\

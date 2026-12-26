@@ -121,9 +121,9 @@
   <text x="387.00" y="122.30" font-size="4.85" fill="#1F6968" font-weight="600">mesh → splat export</text>
   <rect x="363.50" y="127.50" width="87.00" height="39.00" rx="3.2" fill="#F1F8F7" stroke="#D7EAE9" stroke-width="0.75"/>
   <text x="368.50" y="137.80" font-size="6.0" fill="#1F6968" font-weight="700">3D Gaussian Splats</text>
-  <text x="368.50" y="146.70" font-size="5.3" fill="#1E2D3D" font-weight="600">2,024 .spz + 2,024 .sog</text>
-  <text x="368.50" y="155.10" font-size="5.15" fill="#596A73">Fast web &amp; neural viewers</text>
-  <text x="368.50" y="162.50" font-size="4.85" fill="#1F6968">(SparkJS 2.4 &amp; PlayCanvas)</text>
+  <text x="368.50" y="146.70" font-size="5.2" fill="#1E2D3D" font-weight="600">Both .spz &amp; .sog per object</text>
+  <text x="368.50" y="155.10" font-size="5.1" fill="#596A73">2,024 each (5.28 GB total)</text>
+  <text x="368.50" y="162.50" font-size="4.85" fill="#1F6968">SparkJS 2.4 &amp; PlayCanvas</text>
   <text x="407.00" y="177.20" font-size="5.0" fill="#596A73" font-weight="600" text-anchor="middle">+ 972 PNGs · ~38.8 GB · MIT</text>
   <rect x="358.00" y="193.00" width="98.00" height="47.00" rx="4.5" fill="#FAFAF7" stroke="#D2E0E2" stroke-width="0.85"/>
   <text x="365.00" y="205.00" font-size="6.1" fill="#1E2D3D" font-weight="700">GitHub &amp; Zenodo</text>
@@ -146,5 +146,5 @@
   <rect x="194.85" y="256.30" width="79.81" height="10.40" rx="5.2" fill="#FFFFFF" stroke="#B28218" stroke-width="0.55"/>
   <text x="234.75" y="263.30" font-size="5.1" fill="#8F6208" font-weight="700" text-anchor="middle">If flawed: adapt prompt &amp; retry</text>
   <line x1="12.0" y1="274.0" x2="456.0" y2="274.0" stroke="#D2E0E2" stroke-width="0.55"/>
-  <text x="12.00" y="284.20" font-size="5.1" fill="#596A73">Data lives exclusively on Hugging Face (torusprime/cobot-atlas, DOI 10.57967/hf/9199, v1.1.0); code &amp; manifests on Zenodo (concept DOI 10.5281/zenodo.20697491).</text>
+  <text x="12.00" y="284.20" font-size="5.05" fill="#596A73">Data on Hugging Face (torusprime/cobot-atlas, DOI 10.57967/hf/9199, v1.1.0); code on Zenodo (DOI 10.5281/zenodo.25641695; concept 10.5281/zenodo.20697491).</text>
 </svg>

@@ -49,7 +49,8 @@ robotics categories ($\sim$37.2\,GB, MIT metadata license). Every object uses a 
 right-handed Y-up coordinate frame at unit scale and ships in three aligned files: a
 glTF 2.0 Binary (\texttt{.glb}) mesh for physics simulators, plus \emph{both} a Niantic
 SPZ~v2 (\texttt{.spz}) and a PlayCanvas SOG~v2 (\texttt{.sog}) 3D Gaussian splat, so
-every asset loads natively in SparkJS and PlayCanvas without conversion. The released
+every asset loads without conversion in common splat viewers such as SparkJS and
+PlayCanvas. The released
 pipeline runs the whole process, from text prompt to checked mesh and splats, along
 either of two pathways: \emph{online}, through cloud text-to-image and image-to-3D
 services, or fully \emph{offline} on a single Apple Silicon computer with open-weight
@@ -65,8 +66,8 @@ conversion, intended uses, task coverage, file structure, and limitations.
 
 \section{Introduction and Motivation}
 
-Simulation-driven manipulation research, visual policy learning, and vision-language-action
-(VLA) benchmarking depend on diverse 3D object libraries in standard simulator formats. In
+Simulation-driven manipulation, visual policy learning, and vision-language-action
+(VLA) research depend on diverse 3D object libraries in standard simulator formats. In
 practice, robotics researchers face two persistent bottlenecks. First, asset coverage is
 fragmented: scanned manipulation benchmarks such as YCB~\cite{calli2015benchmark} and
 Google Scanned Objects~\cite{downs2022gso} provide accurate household items but contain few

@@ -203,14 +203,14 @@ pathways:
     primitives (chamfered matte and brushed-metal cubes, red H-block, glossy billiard cue
     ball, and matte ping-pong ball), a blown-glass bell jar on a turned walnut base
     (\nolinkurl{bell_jar}), a twelve-face beveled dodecahedron
-    (\nolinkurl{distractor_colorful}), an anatomically accurate smooth-normal left Shadow
+    (\nolinkurl{distractor_colorful}), a smooth-normal model of a left Shadow
     Dexterous Hand (\nolinkurl{gripper_shadow_hand}, 67{,}996 faces, distinct dorsal armor
     vs.\ tactile palm, one lateral thumb and four graduated fingers), a desktop calculator
     with angled LCD and labeled keys (\nolinkurl{office_calculator}), a glossy alpine
     landscape photograph print (\nolinkurl{misc_photograph}), a sterling-silver puffed
     heart pendant (\nolinkurl{pendant_heart}), and a translucent 5\,mm through-hole green
-    LED (\nolinkurl{switch_led_5mm_green_v9}). Direct OpenCV checks verified ChArUco and
-    ArUco corner detection on both packed board textures and oblique renders.
+    LED (\nolinkurl{switch_led_5mm_green_v9}). Automated OpenCV checks (\texttt{vlm\_qa.py}) confirm that markers and ChArUco
+    corners are detected on the generated board textures.
   \item \textbf{Self-contained local Apple Silicon AI reconstruction (7 complex
     objects):} Seven household, manipulation, and industrial items
     (\texttt{drawer\_unit\_open\_top}, \texttt{block\_jenga\_tower},
@@ -222,7 +222,7 @@ pathways:
     clean RGBA cutouts, followed by \texttt{TRELLIS.2-4B} (\texttt{1024\_cascade} with
     2048$\times$2048 PBR texture baking via \texttt{trellis\_runtime.py}). Every asset
     passed glTF 2.0 binary alignment checks, automated geometry QA, and six-angle visual
-    review (hero, right, back, left, top, and underside views).
+    review (hero, right, back, left, top, and low-angle views).
   \item \textbf{Floating-debris pruning and verified counterpart repair (5 objects):}
     Three otherwise sound meshes (\nolinkurl{conn_banana_plug_pcb_mount_0},
     \nolinkurl{mushroom_cap}, and
@@ -292,10 +292,9 @@ does \emph{not} split the dataset across formats; instead, \textbf{every single 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Niantic SPZ~v2 (\texttt{<id>.spz}, 2{,}008 files, 2.91\,GB):}
     Gzip-compressed SPZ~v2 in right-handed Y-up (RUB) coordinates, explicitly pinned to
-    version~2 for broad compatibility (newer default \texttt{spz} pack options emit
-    uncompressed v4). Verified live in \texttt{@sparkjsdev/spark}~2.4.0
-    (\texttt{three}~0.188.0), and directly compatible with SparkJS~0.1.x, Niantic
-    Scaniverse, CREBAIN, and Melkor.
+    version~2 for broad viewer compatibility (the \texttt{spz}~1.1.0 Python binding
+    defaults to version~4). Verified live in \texttt{@sparkjsdev/spark}~2.4.0
+    (\texttt{three}~0.188.0) and also loaded by the SPZ-capable CREBAIN and Melkor tools.
   \item \textbf{PlayCanvas SOG~v2 (\texttt{<id>.sog}, 2{,}008 files, 2.35\,GB):}
     Morton-sorted lossless WebP texture bundles with 256-entry log-scale and SH0 codebooks.
     PlayCanvas Engine~2.25.0 natively loads \texttt{.sog} and \texttt{.ply} via
@@ -373,10 +372,9 @@ example, \nolinkurl{household/bin_sorting_blue} is a square storage tub whereas
 }
 
 Figure~\ref{fig:gallery} displays six representative objects from each of seven robotics
-roles that group the 31 categories, rendered from repaired revision \texttt{4c903b3}
-(\texttt{v1.1.0}) under one uniform three.js camera, light rig, and studio shadow. Every
-mesh is checked against its SHA-256 digest before rendering and pairs directly with
-\texttt{.spz} and \texttt{.sog} Gaussian splats on Hugging Face.
+roles that group the 31 categories, rendered from the \texttt{v1.1.0}
+meshes under one uniform three.js camera, light rig, and studio shadow. Each shown mesh
+has matching \texttt{.spz} and \texttt{.sog} Gaussian splats on Hugging Face.
 
 \begin{figure}[tbp]
   \centering
@@ -395,9 +393,10 @@ Shipping unified meshes and paired Gaussian splats supports five concrete roboti
 embodied-AI workflows:
 
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Physics simulation and manipulation:} Direct GLB loading into Isaac Sim,
-    MuJoCo, PyBullet, and Gazebo for pick-and-place, kitting, stacking, and peg-insertion
-    scenes (once task-specific collision hulls and mass parameters are assigned).
+  \item \textbf{Physics simulation and manipulation:} Pick-and-place, kitting, stacking,
+    and peg-insertion scenes, either by importing GLB directly into simulators with glTF
+    support (e.g., Isaac Sim, Gazebo) or after standard conversion to OBJ/STL for MuJoCo
+    and PyBullet (once task-specific collision hulls and mass parameters are assigned).
   \item \textbf{Industrial assembly and tool use:} Broad coverage of fasteners, bearings,
     gears, connectors, extrusions, hand tools, and robot grippers that household-only scan
     benchmarks omit.

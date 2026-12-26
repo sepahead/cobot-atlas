@@ -72,11 +72,11 @@
     },
     {
       "path": "assets/gallery.svg",
-      "regenerate": "rendered from repaired dataset revision 4c903b3 (data tree 9ccf689, v1.1.0); ask the owner"
+      "regenerate": "rendered from deduplicated v1.1.0 dataset revision edbc6bd (2,008 SHA-256-unique objects); ask the owner"
     },
     {
       "path": "assets/coverage.svg",
-      "regenerate": "generated from manifest counts shared by DOI revision 425eef2 and v1.1.0; ask the owner"
+      "regenerate": "generated from deduplicated v1.1.0 manifest counts (edbc6bd, 2,008 SHA-256-unique objects across 31 categories); ask the owner"
     }
   ],
   "frozen": [

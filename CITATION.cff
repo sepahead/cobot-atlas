@@ -13,7 +13,7 @@ doi: "10.5281/zenodo.25641695"
 identifiers:
   - type: doi
     value: "10.57967/hf/9199"
-    description: "Curated 3D mesh & Gaussian splat dataset (2,024 GLB + 2,024 SPZ + 2,024 SOG, ~38.8 GB) hosted on Hugging Face"
+    description: "Curated 3D mesh & Gaussian splat dataset (2,008 SHA-256-unique GLB + 2,008 SPZ v2 + 2,008 SOG v2, ~37.2 GB) hosted on Hugging Face"
   - type: doi
     value: "10.5281/zenodo.25641695"
     description: "Generation pipeline archive v1.1.0 on Zenodo (code, manifests, and tools only; zero mesh/GLB or splat files)"
@@ -25,9 +25,9 @@ repository-code: "https://github.com/sepahead/cobot-atlas"
 url: "https://huggingface.co/datasets/torusprime/cobot-atlas"
 abstract: >
   Generation pipeline, prompt manifests, and verification tools for cobot-atlas,
-  a curated collection of 2,023 manifest-listed 3D meshes (2,024 glTF 2.0 Binary
-  files plus 2,024 Niantic SPZ v2 and 2,024 PlayCanvas SOG v2 Gaussian splats,
-  ~38.8 GB total, MIT License) hosted on Hugging Face (DOI: 10.57967/hf/9199;
+  a curated collection of 2,008 SHA-256-unique 3D objects (2,008 glTF 2.0 Binary
+  meshes plus 2,008 Niantic SPZ v2 and 2,008 PlayCanvas SOG v2 Gaussian splats,
+  ~37.2 GB total, MIT License) hosted on Hugging Face (DOI: 10.57967/hf/9199;
   v1.1.0) for collaborative robot simulation, manipulation research,
   vision-language-action model training, and robotics benchmarking. Release
   archives on Zenodo contain code, manifests, documentation, and figures only;

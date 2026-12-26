@@ -38,8 +38,10 @@ prompt_builder.py  ─── deterministic robotics rules (default)
 
 | File | Responsibility |
 | --- | --- |
-| `run_local_pipeline.py` | Autonomous CLI orchestrator (`--all`, `--dry-run`, `--prompt-mode`, `--vlm-qa`, `--export-splats`, `--non-deterministic`, SHA-256 dedup & self-healing retries) |
+| `run_local_pipeline.py` | Autonomous CLI orchestrator (`--all`, `--dry-run`, `--runtime-dir`, `--prompt-mode`, `--vlm-qa`, `--export-splats`, `--non-deterministic`, SHA-256 dedup & self-healing retries) |
 | `local_workers.py` | Isolated typed subprocess workers (`render-ref`, `decode-mesh`) with atomic writes |
+| `matting.py` | Self-contained BiRefNet + chroma-hysteresis studio RGBA matting |
+| `trellis_runtime.py` | Self-contained Apple Silicon MPS patches, RGBA cleanup, void-albedo sanitizer, detached-debris pruner, and GLB baker |
 | `procedural_builders.py` | Pure-function registry (`BUILDERS`) for deterministic PBR GLB assets (calibration, occluders, markers, glass, Shadow Hand) |
 | `procedural_repairs.py` | Extended deterministic PBR builders (letter blocks A–Z, flat BGA packages, dice, primitives, calculator, photo, heart, LED) |
 | `splat_export.py` | Deterministic regular-lattice 2D-surfel GLB → `.spz` v2 + `.sog` v2 + `.splat` exporter |

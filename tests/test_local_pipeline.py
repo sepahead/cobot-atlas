@@ -289,6 +289,58 @@ class TestLocalCobotPipeline(unittest.TestCase):
                 rlp.file_sha256(out_dir / "zone_markers" / "arrow_curved" / "arrow_curved.glb"),
             )
 
+    def test_self_contained_matting_and_trellis_runtime(self) -> None:
+        repo_root = Path(__file__).resolve().parents[1]
+        # Verify scripts/local/ has zero runtime dependency on external relief-atlas paths.
+        for py_path in sorted((repo_root / "scripts" / "local").glob("*.py")):
+            self.assertNotIn("relief-atlas", py_path.read_text(encoding="utf-8").lower(), msg=py_path.name)
+            self.assertNotIn("relief_dir", py_path.read_text(encoding="utf-8").lower(), msg=py_path.name)
+
+        try:
+            import numpy as np
+            from PIL import Image
+            import matting
+            import trellis_runtime as tr
+        except ImportError:
+            self.skipTest("numpy/PIL/scipy unavailable in lightweight test python")
+
+        # Chroma matting isolates a centered colored object against a neutral studio backdrop.
+        arr = np.full((128, 128, 3), 240, dtype=np.uint8)
+        arr[32:96, 32:96] = (200, 40, 40)
+        rgba, stats = matting.matte_image(Image.fromarray(arr, "RGB"), method="chroma")
+        self.assertEqual(stats["method"], "chroma")
+        self.assertTrue(matting.has_object(rgba))
+        cleaned = tr.clean_reference_rgba(rgba)
+        self.assertEqual(cleaned.mode, "RGBA")
+        premult = tr.clean_reference_for_trellis(rgba)
+        self.assertEqual(premult.mode, "RGB")
+
+        # Narrow-band DC scale adjustment keeps [-0.5, 0.5]^3 strictly inside bounds.
+        adj = tr._adjust_remesh_dc_kwargs({"resolution": 1024, "band": 1.0, "scale": 1.00293}, max_res=384)
+        self.assertEqual(adj["resolution"], 384)
+        self.assertGreater(adj["scale"], 1.01)
+
+        # Spatially welded island pruner removes a tiny floating triangle while keeping main mesh.
+        # Build a 200-triangle grid plus 1 tiny floating triangle far away (share = 1/201 < 0.01).
+        verts = []
+        faces = []
+        for i in range(11):
+            for j in range(11):
+                verts.append([i * 0.1, j * 0.1, 0.0])
+        for i in range(10):
+            for j in range(10):
+                a = i * 11 + j
+                faces.append([a, a + 1, a + 11])
+                faces.append([a + 1, a + 12, a + 11])
+        base_n = len(verts)
+        verts.extend([[5.0, 5.0, 5.0], [5.01, 5.0, 5.0], [5.0, 5.01, 5.0]])
+        faces.append([base_n, base_n + 1, base_n + 2])
+        new_v, new_f, removed_pts, rep = tr.prune_detached_islands(np.array(verts), np.array(faces))
+        self.assertEqual(rep["removed_components"], 1)
+        self.assertEqual(len(new_f), 200)
+        self.assertGreater(len(removed_pts), 0)
+        self.assertGreater(len(new_v), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

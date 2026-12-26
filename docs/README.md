@@ -1,9 +1,9 @@
 # cobot-atlas — Documentation
 
-`cobot-atlas` is a synthetic 3D asset dataset of **2,024 glTF 2.0 Binary (GLB) meshes**
-and **4,048 paired 3D Gaussian splats** (`2,024` Niantic SPZ v2 + `2,024` PlayCanvas SOG v2;
-2,023 manifest records across 31 categories, 1,936 distinct object identifiers, ~38.8 GB
-total, MIT metadata license) hosted on Hugging Face
+`cobot-atlas` is a synthetic 3D asset dataset of **2,008 SHA-256-unique glTF 2.0 Binary (GLB) meshes**
+and **4,016 paired 3D Gaussian splats** (`2,008` Niantic SPZ v2 + `2,008` PlayCanvas SOG v2;
+2,008 manifest records with globally unique `<category>/<id>` UIDs across 31 categories,
+~37.2 GB total, MIT License) hosted on Hugging Face
 ([`torusprime/cobot-atlas`](https://huggingface.co/datasets/torusprime/cobot-atlas),
 DOI `10.57967/hf/9199`, release `v1.1.0`) for collaborative robot simulation, manipulation
 research, real-time 3DGS viewers, and embodied AI benchmarking.
@@ -49,7 +49,9 @@ workflow combining:
   blocks `A–Z`, flat BGA packages, rounded dice, geometric primitives, blown-glass bell jar,
   12-face beveled dodecahedron, smooth-normal Shadow Dexterous Hand, desktop calculator,
   photograph print, heart pendant, and 5 mm green LED),
-- **Local neural synthesis** (`Qwen-Image-2.1` + `BiRefNet` → `TRELLIS.2-4B` `1024_cascade`),
+- **Self-contained local neural synthesis** (`Qwen-Image-2.1` + standalone `matting.py`
+  BiRefNet/chroma matting → `trellis_runtime.py` `TRELLIS.2-4B` `1024_cascade` with welded
+  floating-debris pruning),
 - **Deterministic regular-lattice Gaussian splat export** (`splat_export.py`: SPZ v2 gzip
   verified in `@sparkjsdev/spark@2.4.0` + SOG v2 lossless WebP verified in
   `playcanvas@2.25.0` and `@sparkjsdev/spark@2.4.0`),

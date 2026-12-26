@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Isolated subprocess workers for local Apple Silicon image & 3D synthesis.
+"""Self-contained isolated subprocess workers for local Apple Silicon synthesis.
 
-Invoked by run_local_pipeline.py under the appropriate virtual environment
-(imgenv for Qwen-Image-2.1 + BiRefNet; trellis-mac/.venv for TRELLIS.2-4B),
-with typed CLI arguments, deterministic-by-default seeding, and atomic writes.
+Invoked by run_local_pipeline.py under the configured virtual environments
+(Qwen-Image-2.1 + BiRefNet image venv; TRELLIS.2-4B mesh venv), with typed CLI
+arguments, deterministic-by-default seeding, and atomic writes.
 """
 from __future__ import annotations
 
@@ -12,6 +12,10 @@ import os
 import random
 import sys
 from pathlib import Path
+
+LOCAL_DIR = Path(__file__).resolve().parent
+if str(LOCAL_DIR) not in sys.path:
+    sys.path.insert(0, str(LOCAL_DIR))
 
 
 def configure_determinism(seed: int, *, deterministic: bool = True) -> None:
@@ -23,25 +27,26 @@ def configure_determinism(seed: int, *, deterministic: bool = True) -> None:
     except ImportError:
         pass
     import torch
-    torch.manual_seed(seed)
-    if deterministic:
-        # warn_only=True keeps deterministic kernels active everywhere supported
-        # while avoiding hard crashes on Apple Silicon MPS ops without one.
-        torch.use_deterministic_algorithms(True, warn_only=True)
-    else:
-        torch.use_deterministic_algorithms(False)
+    manual_seed = getattr(torch, "manual_seed", None)
+    if callable(manual_seed):
+        manual_seed(seed)
+    use_det = getattr(torch, "use_deterministic_algorithms", None)
+    if callable(use_det):
+        if deterministic:
+            use_det(True, warn_only=True)
+        else:
+            use_det(False)
 
 
 def _cmd_render_ref(args: argparse.Namespace) -> int:
     import torch
     from diffusers import QwenImage21Pipeline
-
-    configure_determinism(args.seed, deterministic=not args.non_deterministic)
-    sys.path.insert(0, str(args.relief_dir / "scripts" / "local"))
     from matting import has_object, reference_rgba
 
+    configure_determinism(args.seed, deterministic=not args.non_deterministic)
     prompt = args.prompt_file.read_text(encoding="utf-8").strip()
-    model_dir = args.relief_dir / "meshmaker" / "local" / "models" / "Qwen-Image-2.1"
+    model_dir = args.models_dir / "Qwen-Image-2.1"
+    birefnet_dir = args.models_dir / "BiRefNet"
     pipe = QwenImage21Pipeline.from_pretrained(str(model_dir), dtype=torch.bfloat16, local_files_only=True)
     pipe.to("mps")
     with torch.inference_mode():
@@ -53,7 +58,7 @@ def _cmd_render_ref(args: argparse.Namespace) -> int:
             height=1024,
             generator=torch.Generator("cpu").manual_seed(args.seed),
         ).images[0]
-    rgba, _meta = reference_rgba(img)
+    rgba, _meta = reference_rgba(img, birefnet_dir=birefnet_dir)
     if not has_object(rgba):
         raise RuntimeError("BiRefNet matting produced an empty foreground")
 
@@ -72,27 +77,28 @@ def _cmd_decode_mesh(args: argparse.Namespace) -> int:
     import torch
     import trimesh
     from PIL import Image
+    import trellis_runtime as tr
 
     configure_determinism(args.seed, deterministic=not args.non_deterministic)
-    sys.path.insert(0, str(args.relief_dir / "scripts" / "local"))
-    import trellis_meshgen as tm
+    tr.setup_trellis_imports(args.trellis_dir)
     from trellis2.pipelines.trellis2_image_to_3d import Trellis2ImageTo3DPipeline
 
-    tm.install_trellis_mps_patches()
-    pipe = Trellis2ImageTo3DPipeline.from_pretrained(str(tm.MODEL_DIR))
+    tr.install_trellis_mps_patches()
+    model_dir = args.models_dir / "TRELLIS.2-4B"
+    pipe = Trellis2ImageTo3DPipeline.from_pretrained(str(model_dir))
     pipe.to(torch.device("mps"))
 
     with Image.open(args.ref_png) as img, torch.inference_mode():
         out = pipe.run(img, seed=args.seed, pipeline_type=args.pipeline_type)
     mesh_out = out[0] if isinstance(out, list) else out
-    tm.sanitize_voxel_albedo(mesh_out)
-    tm.remove_detached_parts(mesh_out)
+    tr.sanitize_voxel_albedo(mesh_out)
+    tr.remove_detached_parts(mesh_out)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     raw_tmp = args.out.with_suffix(".raw.glb")
     norm_tmp = args.out.with_suffix(".tmp.glb")
     try:
-        tm.export_glb(mesh_out, str(raw_tmp), texture_size=args.texture_size, target_faces=args.target_faces)
+        tr.export_glb(mesh_out, str(raw_tmp), texture_size=args.texture_size, target_faces=args.target_faces)
         scene = trimesh.load(str(raw_tmp), force="scene")
         lo, hi = scene.bounds
         scale = 1.0 / max(float(np.max(hi - lo)), 1e-6)
@@ -111,16 +117,17 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p_ref = sub.add_parser("render-ref", help="Generate matted RGBA studio reference via Qwen-Image-2.1")
-    p_ref.add_argument("--relief-dir", type=Path, required=True)
+    p_ref = sub.add_parser("render-ref", help="Generate matted RGBA studio view via Qwen-Image-2.1")
+    p_ref.add_argument("--models-dir", type=Path, required=True, help="Directory holding Qwen-Image-2.1 and BiRefNet weights")
     p_ref.add_argument("--prompt-file", type=Path, required=True)
     p_ref.add_argument("--out", type=Path, required=True)
     p_ref.add_argument("--steps", type=int, default=32)
     p_ref.add_argument("--seed", type=int, default=101)
     p_ref.add_argument("--non-deterministic", action="store_true", help="allow non-deterministic kernels")
 
-    p_mesh = sub.add_parser("decode-mesh", help="Decode RGBA reference to unit-normalized Y-up GLB via TRELLIS.2-4B")
-    p_mesh.add_argument("--relief-dir", type=Path, required=True)
+    p_mesh = sub.add_parser("decode-mesh", help="Decode RGBA view to unit-normalized Y-up GLB via TRELLIS.2-4B")
+    p_mesh.add_argument("--models-dir", type=Path, required=True, help="Directory holding TRELLIS.2-4B weights")
+    p_mesh.add_argument("--trellis-dir", type=Path, required=True, help="Directory holding local TRELLIS.2 Apple Silicon source")
     p_mesh.add_argument("--ref-png", type=Path, required=True)
     p_mesh.add_argument("--out", type=Path, required=True)
     p_mesh.add_argument("--seed", type=int, default=4201)

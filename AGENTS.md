@@ -12,11 +12,13 @@ Releases, tags, DOI records, the Hugging Face dataset, and repository settings r
 
 ## What this repository holds
 
-- `scripts/local/` holds the offline Apple Silicon local pipeline: deterministic procedural PBR
-  builders (`procedural_builders.py`, `procedural_repairs.py` — 84 distinct object identifiers),
-  regular-lattice 2D-surfel Gaussian splat export (`splat_export.py` — SPZ v2 & SOG v2 verified
-  live in `@sparkjsdev/spark@2.4.0` and `playcanvas@2.25.0`), optional `omlx==0.8.9` LLM prompt
-  planner (`prompt_builder.py`, `omlx_client.py`), typed subprocess workers (`local_workers.py`),
+- `scripts/local/` holds the self-contained offline Apple Silicon local pipeline: deterministic
+  procedural PBR builders (`procedural_builders.py`, `procedural_repairs.py` — 84 distinct object
+  identifiers), standalone BiRefNet/chroma matting (`matting.py`) and Apple Silicon MPS
+  `TRELLIS.2-4B` runtime + welded floating-debris pruner (`trellis_runtime.py`), regular-lattice
+  2D-surfel Gaussian splat export (`splat_export.py` — SPZ v2 & SOG v2 verified live in
+  `@sparkjsdev/spark@2.4.0` and `playcanvas@2.25.0`), optional `omlx==0.8.9` LLM prompt planner
+  (`prompt_builder.py`, `omlx_client.py`), typed subprocess workers (`local_workers.py`),
   autonomous deterministic-by-default orchestration (`run_local_pipeline.py` — SHA-256
   deduplication, zero-GPU debris pruning, QA-feedback retries, `--non-deterministic` opt-in),
   6-angle turnaround rendering (`render_multiview.mjs`), and 3-stage Agentic Vision + geometry QA
@@ -40,19 +42,21 @@ Do not rewrite retained outputs or manifests. Change the pipeline only on the ow
 
 ## Facts to keep consistent
 
-- The data tree holds 2,024 GLB files (and, in `v1.1.0`, 2,024 paired `.spz` v2 + 2,024 paired
-  `.sog` v2 Gaussian splats; ~38.8 GB total on Hugging Face): the 2,023 records in `meshes.json`
-  and one unlisted alternate model, `primitives/red_cube/red_cube_hunyuan3d.glb`.
-- The 2,023 manifest records use 1,936 distinct identifiers, because 87 items appear in two
-  categories. Reference imagery totals 972 PNG files (967 linked by manifest rows).
+- The `v1.1.0` data tree (`edbc6bd` on Hugging Face) holds **2,008 SHA-256-unique GLB files**
+  plus **2,008 paired `.spz` v2** and **2,008 paired `.sog` v2** Gaussian splats (`~37.2 GB`
+  total on Hugging Face), matching all **2,008 records** in `meshes.json` and `categories.json`
+  with zero unlisted alternate files and zero byte-identical duplicate meshes.
+- Every manifest record carries a globally unique composite `uid` (`<category>/<id>`), following
+  standard 3D-dataset conventions. Across the 2,008 unique objects, 72 short names appear in two
+  categories as visually distinct 3D models (1,936 distinct short names + 72 visually distinct
+  second-category variants = 2,008 unique objects).
 - Recheck every count against the pinned dataset revision before you change it.
 
 ## Figures
 
-`assets/gallery.svg` is rendered from repaired dataset revision `4c903b3` (data tree `9ccf689`,
-`v1.1.0`), and `assets/coverage.svg` reflects the byte-identical manifest counts shared by DOI
-revision `425eef2` and `v1.1.0`. Each mesh is verified against its SHA-256 and rendered with
-three.js (`0.188.0`).
+`assets/gallery.svg` and `assets/coverage.svg` reflect deduplicated `v1.1.0` dataset revision
+`edbc6bd` (`2,008` SHA-256-unique objects across 31 categories). Each mesh in the gallery is
+verified against its SHA-256 and rendered with three.js (`0.188.0`).
 Keep each figure's alt text and adjacent explanation consistent with it.
 The gallery embeds raster tiles and fonts. GitHub's raw-file view drops embedded images, while the
 README and file views show them.

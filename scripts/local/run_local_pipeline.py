@@ -67,12 +67,13 @@ def file_sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def default_relief_atlas_dir() -> Path | None:
-    env = os.environ.get("RELIEF_ATLAS_DIR")
+def default_runtime_dir() -> Path | None:
+    """Locate local Apple Silicon runtime (imgenv, trellis-mac, models)."""
+    env = os.environ.get("COBOT_LOCAL_RUNTIME_DIR")
     if env and Path(env).is_dir():
         return Path(env)
-    sibling = REPO_ROOT.parent / "relief-atlas"
-    return sibling if sibling.is_dir() else None
+    local_rt = REPO_ROOT / "local_runtime"
+    return local_rt if local_rt.is_dir() else None
 
 
 def _index_rows(data: Any, records: list[dict[str, Any]]) -> None:
@@ -206,7 +207,7 @@ def run_neural_local(
     plan: PromptPlan,
     out_dir: Path,
     *,
-    relief_dir: Path,
+    runtime_dir: Path,
     steps: int = 32,
     img_seed: int = 101,
     mesh_seed: int = 4201,
@@ -217,12 +218,15 @@ def run_neural_local(
     force_regen: bool = False,
 ) -> tuple[Path, Path]:
     """Run local Qwen-Image-2.1 -> TRELLIS.2-4B in isolated typed worker subprocesses."""
-    img_py = relief_dir / "meshmaker" / "local" / "imgenv" / "bin" / "python"
-    mesh_py = relief_dir / "meshmaker" / "local" / "trellis-mac" / ".venv" / "bin" / "python"
+    img_py = runtime_dir / "imgenv" / "bin" / "python"
+    mesh_py = runtime_dir / "trellis-mac" / ".venv" / "bin" / "python"
+    models_dir = runtime_dir / "models"
+    trellis_dir = runtime_dir / "trellis-mac"
     if not img_py.is_file() or not mesh_py.is_file():
         raise RuntimeError(
-            f"Local Qwen/TRELLIS runtimes not found under {relief_dir}. "
-            "Set RELIEF_ATLAS_DIR to a prepared relief-atlas checkout."
+            f"Local Qwen/TRELLIS runtimes not found under {runtime_dir}. "
+            "Pass --runtime-dir or set COBOT_LOCAL_RUNTIME_DIR to a directory containing "
+            "imgenv/, trellis-mac/, and models/."
         )
     out_dir.mkdir(parents=True, exist_ok=True)
     png_path = out_dir / f"{plan.item_id}_reference.png"
@@ -242,7 +246,7 @@ def run_neural_local(
             subprocess.check_call(
                 [
                     str(img_py), str(WORKERS_SCRIPT), "render-ref",
-                    "--relief-dir", str(relief_dir),
+                    "--models-dir", str(models_dir),
                     "--prompt-file", str(prompt_file),
                     "--out", str(png_path),
                     "--steps", str(steps),
@@ -256,7 +260,8 @@ def run_neural_local(
         subprocess.check_call(
             [
                 str(mesh_py), str(WORKERS_SCRIPT), "decode-mesh",
-                "--relief-dir", str(relief_dir),
+                "--models-dir", str(models_dir),
+                "--trellis-dir", str(trellis_dir),
                 "--ref-png", str(png_path),
                 "--out", str(glb_path),
                 "--seed", str(mesh_seed),
@@ -318,6 +323,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--category", default="misc", help="fallback category when an ID is not in manifests")
     ap.add_argument("--manifest", type=Path, default=None, help="optional meshes.json or manifest JSON")
     ap.add_argument("--out-dir", type=Path, default=REPO_ROOT / "outputs_local")
+    ap.add_argument("--runtime-dir", type=Path, default=None,
+                    help="local Apple Silicon runtime dir holding imgenv/, trellis-mac/, and models/ (or COBOT_LOCAL_RUNTIME_DIR)")
     ap.add_argument("--reuse-dir", type=Path, default=None, help="optional existing verified output tree to deduplicate against")
     ap.add_argument("--prompt-mode", choices=("deterministic", "hybrid", "llm"), default="deterministic")
     ap.add_argument("--omlx-url", default=None, help="local oMLX OpenAI-compatible base URL")
@@ -391,7 +398,7 @@ def main(argv: list[str] | None = None) -> int:
     deterministic = not args.non_deterministic
     work_items = _select_work_items(args)
     omlx = OmlxClient(base_url=args.omlx_url, model=args.omlx_model)
-    relief_dir = default_relief_atlas_dir()
+    runtime_dir = args.runtime_dir or default_runtime_dir()
 
     state_dir = args.out_dir / "_state"
     quarantine_path = state_dir / "quarantine.json"
@@ -464,10 +471,13 @@ def main(argv: list[str] | None = None) -> int:
                 if attempt_plan.route == "procedural":
                     run_procedural(iid, glb_path)
                 else:
-                    if relief_dir is None:
-                        raise RuntimeError("Local neural generation requires RELIEF_ATLAS_DIR with prepared Qwen/TRELLIS runtimes.")
+                    if runtime_dir is None:
+                        raise RuntimeError(
+                            "Local neural generation requires --runtime-dir or COBOT_LOCAL_RUNTIME_DIR "
+                            "with prepared imgenv/, trellis-mac/, and models/ directories."
+                        )
                     glb_path, ref_path = run_neural_local(
-                        attempt_plan, item_dir, relief_dir=relief_dir,
+                        attempt_plan, item_dir, runtime_dir=runtime_dir,
                         steps=args.steps, img_seed=cur_img_seed, mesh_seed=cur_mesh_seed,
                         deterministic=deterministic, force_regen=(attempt > 0),
                     )

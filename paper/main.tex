@@ -51,12 +51,11 @@ Every object uses a uniform right-handed Y-up coordinate frame at unit scale and
 three aligned files: one glTF 2.0 Binary (\texttt{.glb}) mesh for physics simulators, plus
 \emph{both} a Niantic SPZ~v2 (\texttt{.spz}) and a PlayCanvas SOG~v2 (\texttt{.sog}) 3D
 Gaussian splat (2{,}008 files in each format) so every asset loads natively without
-conversion in SparkJS and PlayCanvas. Assets are produced through a hybrid workflow
-combining cloud text-to-image and image-to-3D generation, deterministic procedural PBR
-geometry for precision targets and parts, and an offline Apple Silicon
-\texttt{Qwen-Image-2.1}-to-\texttt{TRELLIS.2-4B} pipeline via \texttt{relief-atlas} with
-automated geometry checks and optional local visual inspection. All 3D meshes and Gaussian
-splats live exclusively on Hugging Face (DOI
+conversion in SparkJS and PlayCanvas. Assets are produced through a hybrid workflow combining cloud text-to-image and
+image-to-3D generation, deterministic procedural PBR geometry for precision targets and
+parts, and a self-contained offline Apple Silicon
+\texttt{Qwen-Image-2.1}-to-\texttt{TRELLIS.2-4B} pipeline included in the repository. All
+3D meshes and Gaussian splats live exclusively on Hugging Face (DOI
 \href{https://doi.org/10.57967/hf/9199}{10.57967/hf/9199}); the online and local generation
 pipelines, prompt manifests, unit tests, and descriptor source are archived separately on
 Zenodo without binary assets (DOI
@@ -213,18 +212,18 @@ pathways:
     heart pendant (\nolinkurl{pendant_heart}), and a translucent 5\,mm through-hole green
     LED (\nolinkurl{switch_led_5mm_green_v9}). Direct OpenCV checks verified ChArUco and
     ArUco corner detection on both packed board textures and oblique renders.
-  \item \textbf{Local Apple Silicon AI reconstruction via \texttt{relief-atlas} (7 complex
+  \item \textbf{Self-contained local Apple Silicon AI reconstruction (7 complex
     objects):} Seven household, manipulation, and industrial items
     (\texttt{drawer\_unit\_open\_top}, \texttt{block\_jenga\_tower},
     \texttt{peg\_insertion\_board}, \texttt{shelf\_industrial},
     \texttt{mug\_tilted\_red}, \texttt{bottle\_\allowbreak lying\_\allowbreak flat\_\allowbreak water},
     and \texttt{bowl\_inverted\_metal}) were regenerated locally on-device using the
-    open-source \texttt{relief-atlas} pipeline~\cite{mahmoudian2026reliefatlas}:
-    \texttt{Qwen-Image-2.1} with BiRefNet background matting for clean RGBA cutouts,
-    followed by \texttt{TRELLIS.2-4B} (\texttt{1024\_cascade} with 2048$\times$2048 PBR
-    texture baking). Every asset passed glTF 2.0 binary alignment checks, automated
-    geometry QA, and six-angle visual review (hero, right, back, left, top, and underside
-    views).
+    repository's self-contained Apple Silicon pipeline (\texttt{scripts/local/}):
+    \texttt{Qwen-Image-2.1} with BiRefNet background matting (\texttt{matting.py}) for
+    clean RGBA cutouts, followed by \texttt{TRELLIS.2-4B} (\texttt{1024\_cascade} with
+    2048$\times$2048 PBR texture baking via \texttt{trellis\_runtime.py}). Every asset
+    passed glTF 2.0 binary alignment checks, automated geometry QA, and six-angle visual
+    review (hero, right, back, left, top, and underside views).
   \item \textbf{Floating-debris pruning and verified counterpart repair (5 objects):}
     Three otherwise sound meshes (\nolinkurl{conn_banana_plug_pcb_mount_0},
     \nolinkurl{mushroom_cap}, and
@@ -550,8 +549,8 @@ paper source (with raw output folders, \texttt{.glb}, \texttt{.spz}, \texttt{.so
 The YCB-inspired category draws its object roster inspiration from the YCB Object and Model
 Set~\cite{calli2015benchmark}. Initial dataset assets were generated via cloud-hosted
 text-to-image (Flux Schnell, GPT-Image-1.5) and image-to-3D (Trellis, Trellis~2,
-Hunyuan3D~v3) models; subsequent local mesh repairs used the \texttt{Qwen-Image-2.1} and
-\texttt{TRELLIS.2-4B} pipeline from \texttt{relief-atlas}~\cite{mahmoudian2026reliefatlas}.
+Hunyuan3D~v3) models; subsequent local mesh repairs used the repository's self-contained
+offline \texttt{Qwen-Image-2.1} and \texttt{TRELLIS.2-4B} pipeline (\texttt{scripts/local/}).
 
 {\small
 \begin{thebibliography}{9}
@@ -592,11 +591,6 @@ Khronos Group, ``glTF 2.0 Specification,'' 2021.
 B. Kerbl, G. Kopanas, T. Leimk\"uhler, and G. Drettakis,
 ``3D Gaussian Splatting for Real-Time Radiance Field Rendering,''
 \emph{ACM Trans. Graph.}, vol. 42, no. 4, pp. 139:1--139:14, 2023.
-
-\bibitem{mahmoudian2026reliefatlas}
-S. Mahmoudian, ``relief-atlas: Local and Cloud Synthetic 3D Generation Pipeline for
-Disaster Relief and Civil Protection,'' GitHub software repository, 2026.
-\url{https://github.com/sepahead/relief-atlas}
 
 \bibitem{wu2023omniobject3d}
 T. Wu, J. Zhang, X. Fu, Y. Wang, J. Ren, L. Pan, W. Wu, L. Yang, J. Wang, C. Qian,

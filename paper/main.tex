@@ -123,7 +123,7 @@ OmniObject3D~\cite{wu2023omniobject3d} & Real scans & 6{,}000 objects, 190 categ
 ShapeNet~\cite{chang2015shapenet} & CAD models & Over 3{,}000{,}000 indexed models & Graphics and general 3D vision \\
 Objaverse~\cite{deitke2023objaverse} & Artist-made 3D models & Over 800{,}000 objects & General 3D vision and generation \\
 \midrule
-cobot-atlas (this work) & Synthetic (cloud + local/procedural) & 2{,}008 unique objects (GLB + SPZ \& SOG each), 31 categories & Cobot manipulation, perception props, and 3DGS \\
+cobot-atlas (this work) & Synthetic (cloud, local, and procedural) & 2{,}008 unique objects (GLB + SPZ \& SOG each), 31 categories & Cobot manipulation, perception props, and 3DGS \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -246,14 +246,14 @@ new objects privately on Apple Silicon without paid cloud APIs:
     (\texttt{procedural\_\allowbreak builders.py} and
     \texttt{procedural\_\allowbreak repairs.py}) and complex organic or industrial shapes
     to local neural generation (\texttt{Qwen-Image-2.1} + \texttt{BiRefNet} $\rightarrow$
-    \texttt{TRELLIS.2-4B}). Passing \texttt{--prompt-mode hybrid} or \texttt{llm} enables
+    \texttt{TRELLIS.2-4B}). Passing \texttt{-{}-prompt-mode hybrid} or \texttt{llm} enables
     an optional local \texttt{omlx}~0.8.9 prompt helper (\texttt{Qwen4-35B-A3B-oQ4e-mtp})
     that refines complex descriptions offline while preserving deterministic defaults.
   \item \textbf{Automatic QA and optional AI visual inspection:} Every generated mesh
     passes deterministic checks (\texttt{vlm\_qa.py}) for glTF alignment, resting-base
     stability, symmetry, OpenCV fiducial readability, and detached floating fragments. When
     isolated debris appears, the orchestrator prunes detached components on welded geometry
-    at zero GPU cost before spending another diffusion pass. Passing \texttt{--vlm-qa}
+    at zero GPU cost before spending another diffusion pass. Passing \texttt{-{}-vlm-qa}
     activates an optional multi-stage AI visual inspector over six-angle studio renders
     (\texttt{render\_multiview.mjs}): global defect triage, active 2$\times$ zoom-crop
     reinspection of flagged regions, and optional text/part cross-checks
@@ -261,7 +261,7 @@ new objects privately on Apple Silicon without paid cloud APIs:
   \item \textbf{Deterministic by default with autonomous controls:}
     \texttt{run\_\allowbreak local\_\allowbreak pipeline.py} derives order-independent
     SHA-256 seeds from item ID, stage, and attempt count (with an explicit
-    \texttt{--non-deterministic} opt-in that still stamps realized OS seeds into run
+    \texttt{-{}-non-deterministic} opt-in that still stamps realized OS seeds into run
     records). Multi-category duplicates are reused automatically by SHA-256 digest, failed
     attempts feed QA diagnostics back into adapted retry prompts, and atomic checkpoints
     keep multi-hour campaigns resumable.
@@ -306,8 +306,7 @@ does \emph{not} split the dataset across formats; instead, \textbf{every single 
 
 Researchers requiring the exact initial cloud meshes can check out immutable DOI revision
 \texttt{425eef2}; researchers seeking the deduplicated, repaired meshes and paired
-\texttt{.spz}/\texttt{.sog} splats should use tag \texttt{v1.1.0} (revision \texttt{edbc6bd},
-current \texttt{main}).
+\texttt{.spz}/\texttt{.sog} splats should use tag \texttt{v1.1.0} (revision \texttt{edbc6bd}).
 
 \section{Dataset Composition}
 
@@ -322,6 +321,7 @@ example, \nolinkurl{household/bin_sorting_blue} is a square storage tub whereas
 \nolinkurl{manipulation/bin_sorting_blue} is an open-front industrial parts bin).
 
 {\small
+\setlength{\LTcapwidth}{\textwidth}
 \begin{longtable}{@{}r >{\raggedright\arraybackslash}p{3.5cm} r >{\raggedright\arraybackslash}p{7.6cm}@{}}
 \caption{Category roster and unique object counts in \texttt{cobot-atlas}
   (\texttt{v1.1.0}).}\label{tab:categories}\\
@@ -456,7 +456,6 @@ Gaussian splats (per object) & Both SPZ~v2 gzip (all 2{,}008 objects, 2.91\,GB) 
 Verified splat viewers & \texttt{@sparkjsdev/spark}~2.4.0 (\texttt{.spz}, \texttt{.sog}); \texttt{playcanvas}~2.25.0 (\texttt{.sog}) \\
 Coordinate system & Y-up, right-handed (RUB for GLB, SPZ~v2, and SOG~v2) \\
 Scale & Unit-normalized ($\sim$1 unit maximum bounding extent) \\
-Nominal object size & 3--20\,cm (uncalibrated; rescale per simulator task) \\
 Unique instances & 2{,}008 (\texttt{uid}: \texttt{<category>/<id>} across 31 categories) \\
 Total deposit size & $\sim$37.2\,GB (hosted exclusively on Hugging Face; no Git LFS) \\
 License & MIT (declared in dataset and code metadata) \\
@@ -481,8 +480,8 @@ License & MIT (declared in dataset and code metadata) \\
   \item \textbf{Proxy task coverage and variant naming:} Task counts in
     Figure~\ref{fig:coverage} are rule-based rather than human-labeled. YCB-inspired
     objects share recognizable names with YCB~\cite{calli2015benchmark} but do not
-    reproduce official scanned YCB geometry. While every one of the 2{,}008 meshes is
-    SHA-256-unique, 72 short names appear as distinct visual variants under two categories,
+    reproduce official scanned YCB geometry. While all 2{,}008 meshes are unique files,
+    72 short names appear as distinct visual variants under two categories,
     so loaders should key objects by \texttt{uid} (\texttt{<category>/<id>}) rather than
     bare \texttt{id}.
   \item \textbf{Reproducibility and rights:} Cloud inference APIs evolve over time, so
@@ -514,7 +513,7 @@ paper source (with raw output folders, \texttt{.glb}, \texttt{.spz}, \texttt{.so
   \item \textbf{Source Repository:} \url{https://github.com/sepahead/cobot-atlas}
 \end{itemize}
 
-\clearpage
+\medskip
 \noindent\begin{minipage}{\linewidth}
 {\footnotesize
 \begin{verbatim}
@@ -542,6 +541,7 @@ paper source (with raw output folders, \texttt{.glb}, \texttt{.spz}, \texttt{.so
 }
 \end{minipage}
 
+\clearpage
 \section*{Acknowledgements}
 
 The YCB-inspired category draws its object roster inspiration from the YCB Object and Model

@@ -22,8 +22,8 @@ prompt_builder.py  ─── deterministic robotics rules (default)
        local_workers.py (decode-mesh)   ──▶ TRELLIS.2-4B (1024_cascade) Y-up GLB
           │
           ├──▶ splat_export.py  ──▶ 150k-surfel Gaussian splats:
-          │                         .spz (SPZ v2 gzip — SparkJS 0.1–2.4+, Niantic, CREBAIN, Melkor)
-          │                         .sog (SOG v2 WebP — PlayCanvas 2.25+ / SuperSplat & SparkJS 2.4+)
+          │                         .spz (SPZ v2 gzip — verified in SparkJS 2.4.0)
+          │                         .sog (SOG v2 WebP — verified in PlayCanvas 2.25.0 & SparkJS 2.4.0)
           ▼
        vlm_qa.py  ──▶ Deterministic oracles (glTF alignment, minimax detached-island,
                       base stability, mirror symmetry, OpenCV ChArUco/ArUco)

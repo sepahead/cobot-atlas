@@ -93,10 +93,6 @@
     {
       "repository": "huggingface:torusprime/cobot-atlas",
       "relation": "the dataset itself (DOI 10.57967/hf/9199)"
-    },
-    {
-      "repository": "sepahead/crebain",
-      "relation": "uses meshes for simulation scenes"
     }
   ]
 }

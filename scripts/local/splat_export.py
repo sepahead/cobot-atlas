@@ -5,11 +5,11 @@ Converts unit-normalized Y-up glTF 2.0 (GLB) meshes into crisp, gap-free,
 noise-free tangent-aligned 2D-surfel 3D Gaussian Splats across universal
 production containers:
 
-  * `.spz`  — Niantic SPZ v2 (gzip-compressed, RUB Y-up): native in SparkJS
-              (0.1.x through 2.4+), Niantic Scaniverse, CREBAIN, and Melkor.
+  * `.spz`  — Niantic SPZ v2 (gzip-compressed, RUB Y-up): verified in SparkJS
+              2.4.0.
   * `.sog`  — PlayCanvas SOG v2 zip bundle (Morton-sorted lossless WebP
-              textures + 256-entry codebooks): native in BOTH latest PlayCanvas
-              Engine (2.25+) / SuperSplat AND latest SparkJS (2.4+).
+              textures + 256-entry codebooks): verified in BOTH PlayCanvas
+              Engine 2.25.0 AND SparkJS 2.4.0.
   * `.splat` — Legacy 32-byte antimatter15 format (optional).
 
 Sampling and shading:
@@ -403,7 +403,7 @@ def _quantize_uniform_codebook(values: np.ndarray) -> tuple[np.ndarray, list[flo
 def write_sog(cloud: SplatCloud, out_path: Path) -> Path:
     """Atomically pack SplatCloud into PlayCanvas SOG v2 (.sog) zip bundle.
 
-    Natively loaded by BOTH latest PlayCanvas Engine (2.25+ / SuperSplat) AND
+    Verified in BOTH PlayCanvas Engine 2.25.0 AND
     latest SparkJS (2.4+ via SplatFileType.PCSOGSZIP).
     """
     out_path = Path(out_path)

@@ -44,14 +44,14 @@ spanning industrial hardware, robot end-effectors, everyday household items, and
 perception-robustness props. Existing collections either scan limited household
 inventories or aggregate broad computer-graphics models without uniform robotics packaging
 or native 3D Gaussian splatting support. This paper documents \texttt{cobot-atlas}
-(\texttt{v1.1.0}), an open synthetic 3D asset dataset of 2{,}024 objects across 31 robotics
-categories ($\sim$38.8\,GB total, MIT metadata license), indexed by 2{,}023 manifest
-records (1{,}936 distinct object identifiers, as 87 objects belong to two categories, plus
-one unlisted alternate model) and 972 studio reference images (967 linked by manifest rows).
+(\texttt{v1.1.0}), an open synthetic 3D asset dataset of 2{,}023 objects across 31 robotics
+categories ($\sim$37.3\,GB total, MIT metadata license), fully indexed by 2{,}023 manifest
+records (1{,}936 distinct object names, as 87 objects appear in two complementary
+categories).
 Every object uses a uniform right-handed Y-up coordinate frame at unit scale and ships in
 three aligned files: one glTF 2.0 Binary (\texttt{.glb}) mesh for physics simulators, plus
 \emph{both} a Niantic SPZ~v2 (\texttt{.spz}) and a PlayCanvas SOG~v2 (\texttt{.sog}) 3D
-Gaussian splat (2{,}024 files in each format) so every asset loads natively without
+Gaussian splat (2{,}023 files in each format) so every asset loads natively without
 conversion in SparkJS and PlayCanvas. Assets are produced through a hybrid workflow
 combining cloud text-to-image and image-to-3D generation, deterministic procedural PBR
 geometry for precision targets and parts, and an offline Apple Silicon
@@ -87,7 +87,7 @@ It combines industrial hardware (bearings, gears, connectors, fasteners, actuato
 components (arms, grippers, depth sensors, mobile bases), everyday objects, manipulation
 fixtures, and perception-robustness props (OpenCV-verified calibration boards, occluders,
 transparent solids, distractors) inside a single right-handed Y-up coordinate frame and
-unit-normalized scale. In release \texttt{v1.1.0}, every one of the 2{,}024 glTF 2.0 Binary
+unit-normalized scale. In release \texttt{v1.1.0}, every one of the 2{,}023 glTF 2.0 Binary
 (GLB)~\cite{gltf} meshes is accompanied by paired Niantic SPZ~v2 (\texttt{.spz}) and
 PlayCanvas SOG~v2 (\texttt{.sog}) Gaussian splats, together with a self-contained offline
 local pipeline for deterministic repairs and extensions. Following datasheets for
@@ -126,7 +126,7 @@ OmniObject3D~\cite{wu2023omniobject3d} & Real scans & 6{,}000 objects, 190 categ
 ShapeNet~\cite{chang2015shapenet} & CAD models & Over 3{,}000{,}000 indexed models & Graphics and general 3D vision \\
 Objaverse~\cite{deitke2023objaverse} & Artist-made 3D models & Over 800{,}000 objects & General 3D vision and generation \\
 \midrule
-cobot-atlas (this work) & Synthetic (cloud + local/procedural) & 2{,}024 objects (GLB + SPZ \& SOG each), 31 categories & Cobot manipulation, perception props, and 3DGS \\
+cobot-atlas (this work) & Synthetic (cloud + local/procedural) & 2{,}023 objects (GLB + SPZ \& SOG each), 31 categories & Cobot manipulation, perception props, and 3DGS \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -155,10 +155,10 @@ inspection, and dual-format export to Hugging Face.
 
 The initial deposit was produced by a two-stage online pipeline backed by cloud-hosted
 text-to-image and image-to-3D inference APIs (archived under \texttt{scripts/cloud/}).
-First, structured category manifests synthesized studio reference images using Flux Schnell
-and GPT-Image-1.5. Second, image-to-3D reconstruction converted each studio reference into
+First, structured category manifests synthesized studio 2D views using Flux Schnell
+and GPT-Image-1.5. Second, image-to-3D reconstruction converted each view into
 a unit-normalized GLB mesh using Trellis and Trellis~2 as primary models and Hunyuan3D~v3
-as fallback. Whenever a reference image was produced, it was stored alongside the mesh.
+as fallback.
 
 The Hugging Face dataset DOI (\href{https://doi.org/10.57967/hf/9199}{10.57967/hf/9199})
 pins immutable commit \texttt{425eef2}.\footnote{Full commit hash:
@@ -181,14 +181,15 @@ hollow cube-shaped BGA packages, malformed dexterous fingers, semantic mismatche
 clock stored under \nolinkurl{misc_photograph} and a shell under
 \nolinkurl{pendant_heart}), and floating debris fragments.
 
-To fix every confirmed defect while preserving the single Hugging Face dataset entry, its
-cumulative download history, its manifest schema, and all 2{,}024 GLB file paths, atomic
-repair updates on Hugging Face \texttt{main} (culminating at GLB repair commit
-\texttt{4c903b3}\footnote{Full GLB repair commit:
-\texttt{4c903b3738eb4c67b628f1d44d31f5d0b8be3443} (data tree \texttt{9ccf689}), tagged
-together with paired Gaussian splats as \texttt{v1.1.0}.}) replaced \textbf{96 distinct
-object identifiers}---covering \textbf{107 GLB files} (including multi-category duplicates)
-and \textbf{79 reference PNGs}---via three controlled pathways:
+To fix every confirmed defect while preserving the single Hugging Face dataset entry and
+its cumulative download history, atomic updates on Hugging Face \texttt{main}
+(tagged as \texttt{v1.1.0} at revision \texttt{f420996}\footnote{Full \texttt{v1.1.0}
+commit: \texttt{f420996e16376cb4e7da192ccb6a876bc3611b0a}, building on GLB repair commit
+\texttt{4c903b3738eb4c67b628f1d44d31f5d0b8be3443}.}) replaced \textbf{96 distinct
+object identifiers}---covering \textbf{109 GLB files} across all multi-category
+copies---and unified every object under the canonical
+\nolinkurl{data/<category>/<id>/<id>.{glb,spz,sog}} path (removing an unlisted alternate
+cube and normalizing three legacy cube filenames) via three controlled pathways:
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Deterministic procedural PBR geometry (84 object identifiers):}
@@ -267,7 +268,7 @@ new objects privately on Apple Silicon without paid cloud APIs:
     records). Multi-category duplicates are reused automatically by SHA-256 digest, failed
     attempts feed QA diagnostics back into adapted retry prompts, and atomic checkpoints
     keep multi-hour campaigns resumable.
-  \item \textbf{Pinned runtime stack:} Reference synthesis uses Python~3.12.11,
+  \item \textbf{Pinned runtime stack:} 2D image synthesis uses Python~3.12.11,
     PyTorch~2.13.0, \texttt{diffusers}~0.41.0.dev0, and \texttt{transformers}~5.18.0; 3D
     decoding, procedural synthesis, and splat export use Python~3.11.13, PyTorch~2.12.0,
     \texttt{trimesh}~5.0.0, OpenCV~4.12.0, Pillow~12.3.0, and Niantic \texttt{spz}; WebGL
@@ -278,7 +279,7 @@ new objects privately on Apple Silicon without paid cloud APIs:
 \subsection{Paired 3D Gaussian Splat Containers (\texttt{.spz} and \texttt{.sog})}
 
 Release \texttt{v1.1.0} generates deterministic 3D Gaussian splat companions alongside
-every single one of the 2{,}024 GLB meshes (\texttt{scripts/local/splat\_export.py}).
+every single one of the 2{,}023 GLB meshes (\texttt{scripts/local/splat\_export.py}).
 Rather than random point sampling---which introduces noisy holes and back-face bleed on
 thin calibration boards---the exporter places tangent-aligned 2D surfels on a regular
 barycentric sub-triangle lattice ($\sim$150{,}000 Gaussians per object), sets each surfel's
@@ -288,17 +289,17 @@ curvature reads cleanly in unlit 3DGS viewers.
 
 Because real-time WebGL engines support different native splat containers, \texttt{v1.1.0}
 does \emph{not} split the dataset across formats; instead, \textbf{every single one of the
-2{,}024 objects ships in both formats} (2{,}024 \texttt{.spz} files and 2{,}024
+2{,}023 objects ships in both formats} (2{,}023 \texttt{.spz} files and 2{,}023
 \texttt{.sog} files; 5.28\,GB total, zero conversion failures):
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Niantic SPZ~v2 (\texttt{<mesh\_name>.spz}, 2{,}024 files, 2.92\,GB):}
+  \item \textbf{Niantic SPZ~v2 (\texttt{<mesh\_name>.spz}, 2{,}023 files, 2.92\,GB):}
     Gzip-compressed SPZ~v2 in right-handed Y-up (RUB) coordinates, explicitly pinned to
     version~2 for broad compatibility (newer default \texttt{spz} pack options emit
     uncompressed v4). Verified live in \texttt{@sparkjsdev/spark}~2.4.0
     (\texttt{three}~0.188.0), and directly compatible with SparkJS~0.1.x, Niantic
     Scaniverse, CREBAIN, and Melkor.
-  \item \textbf{PlayCanvas SOG~v2 (\texttt{<mesh\_name>.sog}, 2{,}024 files, 2.36\,GB):}
+  \item \textbf{PlayCanvas SOG~v2 (\texttt{<mesh\_name>.sog}, 2{,}023 files, 2.36\,GB):}
     Morton-sorted lossless WebP texture bundles with 256-entry log-scale and SH0 codebooks.
     PlayCanvas Engine~2.25.0 natively loads \texttt{.sog} and \texttt{.ply} via
     \texttt{GSplatHandler} (not \texttt{.spz}); live WebGL verification confirmed identical
@@ -307,22 +308,19 @@ does \emph{not} split the dataset across formats; instead, \textbf{every single 
     (\texttt{PCSOGSZIP}).
 \end{itemize}
 
-Across \texttt{v1.0.0} and \texttt{v1.1.0}, \texttt{meshes.json} stays byte-identical and
-all 2{,}024 GLB paths remain unchanged. Researchers requiring the exact initial cloud
-meshes can check out DOI revision \texttt{425eef2}; researchers seeking the repaired meshes
-and paired \texttt{.spz}/\texttt{.sog} splats should use tag \texttt{v1.1.0} (current
-\texttt{main}).
+Researchers requiring the exact initial cloud meshes can check out immutable DOI revision
+\texttt{425eef2}; researchers seeking the repaired, path-unified meshes and paired
+\texttt{.spz}/\texttt{.sog} splats should use tag \texttt{v1.1.0} (revision \texttt{f420996},
+current \texttt{main}).
 
 \section{Dataset Composition}
 
 Table~\ref{tab:categories} lists all 31 categories and their exact \texttt{meshes.json}
-record counts (2{,}023 total). One unlisted alternate reconstruction in the primitives
-folder (\texttt{primitives/\allowbreak red\_cube/\allowbreak red\_cube\_\allowbreak hunyuan3d.glb})
-brings the on-disk GLB count to 2{,}024 files (each paired with \texttt{.spz} and
-\texttt{.sog} splats in \texttt{v1.1.0}). Because 87 objects belong to two complementary
-categories, the 2{,}023 manifest rows reference 1{,}936 distinct object identifiers.
-Whereas \texttt{categories.json} totals 228 primitives and 2{,}024 GLB files overall,
-Table~\ref{tab:categories} reports the authoritative per-row manifest counts.
+and \texttt{categories.json} counts (2{,}023 assets total, each paired with both
+\texttt{.spz} and \texttt{.sog} splats in \texttt{v1.1.0}). Because 87 object names appear
+in two complementary categories (for example, sorting pieces listed under both
+\texttt{household} and \texttt{manipulation}), the 2{,}023 manifest rows span 1{,}936
+distinct object identifiers.
 
 {\small
 \begin{longtable}{@{}r >{\raggedright\arraybackslash}p{3.5cm} r >{\raggedright\arraybackslash}p{7.6cm}@{}}
@@ -384,7 +382,7 @@ mesh is checked against its SHA-256 digest before rendering and pairs directly w
   \centering
   \includegraphics[width=0.86\textwidth]{figures/gallery.pdf}
   \caption{Forty-two representative objects from \texttt{cobot-atlas} (\texttt{v1.1.0},
-    revision \texttt{421ddaf}), six for each of seven robotics roles. Each mesh is scaled
+    revision \texttt{f420996}), six for each of seven robotics roles. Each mesh is scaled
     to fill its tile under a uniform studio camera, so relative physical sizes are not
     comparable across tiles. Every shown object ships as a \texttt{.glb} mesh together with
     both \texttt{.spz} and \texttt{.sog} Gaussian splats.}
@@ -404,7 +402,7 @@ embodied-AI workflows:
     gears, connectors, extrusions, hand tools, and robot grippers that household-only scan
     benchmarks omit.
   \item \textbf{VLA visual policy training and domain randomization:} Large visual variety
-    across 31 categories and paired studio reference images for evaluating language-guided
+    across 31 categories for evaluating language-guided
     grasping and out-of-distribution generalization.
   \item \textbf{Perception robustness and camera calibration:} Dedicated transparent,
     frosted, deformable, high-texture, occluding, and distractor objects alongside
@@ -440,11 +438,10 @@ ISO~9409 tool changers, standard Euro/KLT totes, door handles, and AprilTag/QR f
 
 The Hugging Face repository holds \texttt{README.md}, \texttt{categories.json},
 \texttt{meshes.json}, and a \texttt{data/} tree with one directory per category. In release
-\texttt{v1.1.0}, each object folder stores \texttt{<mesh\_name>.glb}, paired Gaussian splat
-containers \texttt{<mesh\_name>.spz} and \texttt{<mesh\_name>.sog}, and, when present,
-\texttt{<mesh\_name>\_reference.png} (972 PNG files in total, 967 named in
-\texttt{meshes.json} and 5 unlisted). Table~\ref{tab:properties} summarizes the technical
-properties of the release.
+\texttt{v1.1.0}, every object folder \texttt{data/<category>/<id>/} uniformly stores
+\texttt{<id>.glb} alongside both paired Gaussian splat containers \texttt{<id>.spz} and
+\texttt{<id>.sog}. Table~\ref{tab:properties} summarizes the technical properties of the
+release.
 
 \begin{table}[htbp]
 \centering
@@ -455,15 +452,14 @@ properties of the release.
 \toprule
 Property & Value \\
 \midrule
-Mesh format & GLB (glTF 2.0 Binary), 2{,}024 files ($\sim$33.5\,GB) \\
-Gaussian splats (per object) & Both SPZ~v2 gzip (all 2{,}024 objects, 2.92\,GB) and SOG~v2 WebP (all 2{,}024 objects, 2.36\,GB) \\
+Mesh format & GLB (glTF 2.0 Binary), 2{,}023 files ($\sim$31.9\,GB) \\
+Gaussian splats (per object) & Both SPZ~v2 gzip (all 2{,}023 objects, 2.92\,GB) and SOG~v2 WebP (all 2{,}023 objects, 2.36\,GB) \\
 Verified splat viewers & \texttt{@sparkjsdev/spark}~2.4.0 (\texttt{.spz}, \texttt{.sog}); \texttt{playcanvas}~2.25.0 (\texttt{.sog}) \\
 Coordinate system & Y-up, right-handed (RUB for GLB, SPZ~v2, and SOG~v2) \\
 Scale & Unit-normalized ($\sim$1 unit maximum bounding extent) \\
 Nominal object size & 3--20\,cm (uncalibrated; rescale per simulator task) \\
-Manifest records & 2{,}023 (1{,}936 distinct object identifiers across 31 categories) \\
-Reference images & 972 PNG files (967 linked by manifest rows) \\
-Total deposit size & $\sim$38.8\,GB (hosted exclusively on Hugging Face; no Git LFS) \\
+Manifest records & 2{,}023 (1{,}936 distinct object names across 31 categories; 100\% aligned with \texttt{categories.json}) \\
+Total deposit size & $\sim$37.3\,GB (hosted exclusively on Hugging Face; no Git LFS) \\
 License & MIT (declared in dataset and code metadata) \\
 \bottomrule
 \end{tabular}
@@ -483,12 +479,12 @@ License & MIT (declared in dataset and code metadata) \\
     higher-order SH bands). The release supplies static visual assets only---no mass,
     friction, inertia, collision hulls, kinematic joints, grasp labels, or simulator
     benchmark runs.
-  \item \textbf{Proxy task coverage and manifest quirks:} Task counts in
+  \item \textbf{Proxy task coverage and multi-category overlap:} Task counts in
     Figure~\ref{fig:coverage} are rule-based rather than human-labeled. YCB-inspired
     objects share recognizable names with YCB~\cite{calli2015benchmark} but do not
-    reproduce official scanned YCB geometry. Minor count discrepancies exist between
-    \texttt{meshes.json} (2{,}023 rows) and \texttt{categories.json} (2{,}024 GLBs,
-    including one unlisted alternate cube), and 87 identifiers appear in two categories.
+    reproduce official scanned YCB geometry. Across the 2{,}023 manifest records, 87 object
+    names appear under two complementary categories (such as \texttt{household} and
+    \texttt{manipulation}).
   \item \textbf{Reproducibility and rights:} Cloud inference APIs evolve over time, so
     re-running the archived online scripts will not yield byte-identical meshes. While
     metadata declares the MIT License, upstream provider terms and third-party product
@@ -504,12 +500,12 @@ paper source (with raw output folders, \texttt{.glb}, \texttt{.spz}, \texttt{.so
 \texttt{.splat} files excluded via \texttt{.gitattributes}, and zero Git LFS usage):
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{3D Mesh \& Gaussian Splat Dataset (Hugging Face, $\sim$38.8\,GB):}\\
+  \item \textbf{3D Mesh \& Gaussian Splat Dataset (Hugging Face, $\sim$37.3\,GB):}\\
     \url{https://huggingface.co/datasets/torusprime/cobot-atlas}\\
     Dataset DOI (immutable \texttt{v1.0.0} revision \texttt{425eef2}):
     \href{https://doi.org/10.57967/hf/9199}{10.57967/hf/9199}; repaired meshes plus paired
-    \texttt{.spz}/\texttt{.sog} splats: tag \texttt{v1.1.0} (revision \texttt{421ddaf};
-    GLB repair commit \texttt{4c903b3}).
+    \texttt{.spz}/\texttt{.sog} splats: tag \texttt{v1.1.0} (revision \texttt{f420996};
+    building on GLB repair commit \texttt{4c903b3}).
   \item \textbf{Generation Pipeline \& Manifests (Zenodo Software Archive, zero binaries):}\\
     Version 1.1.0 DOI:
     \href{https://doi.org/10.5281/zenodo.25641695}{10.5281/zenodo.25641695};

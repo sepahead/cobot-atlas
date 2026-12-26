@@ -44,25 +44,23 @@ spanning industrial hardware, robot end-effectors, everyday household items, and
 perception-robustness props. Existing collections either scan limited household
 inventories or aggregate broad computer-graphics models without uniform robotics packaging
 or native 3D Gaussian splatting support. This paper documents \texttt{cobot-atlas}
-(\texttt{v1.1.0}), an open synthetic 3D dataset of 2{,}008 unique object instances across
-31 robotics categories (SHA-256 deduplicated, zero duplicate meshes, $\sim$37.2\,GB total,
-MIT metadata license), indexed 1-to-1 by \texttt{meshes.json} and \texttt{categories.json}.
-Every object uses a uniform right-handed Y-up coordinate frame at unit scale and ships in
-three aligned files: one glTF 2.0 Binary (\texttt{.glb}) mesh for physics simulators, plus
-\emph{both} a Niantic SPZ~v2 (\texttt{.spz}) and a PlayCanvas SOG~v2 (\texttt{.sog}) 3D
-Gaussian splat (2{,}008 files in each format) so every asset loads natively without
-conversion in SparkJS and PlayCanvas. Assets are produced through a hybrid workflow combining cloud text-to-image and
-image-to-3D generation, deterministic procedural PBR geometry for precision targets and
-parts, and a self-contained offline Apple Silicon
-\texttt{Qwen-Image-2.1}-to-\texttt{TRELLIS.2-4B} pipeline included in the repository. All
-3D meshes and Gaussian splats live exclusively on Hugging Face (DOI
-\href{https://doi.org/10.57967/hf/9199}{10.57967/hf/9199}); the online and local generation
-pipelines, prompt manifests, unit tests, and descriptor source are archived separately on
-Zenodo without binary assets (DOI
+(\texttt{v1.1.0}), an open synthetic 3D dataset of 2{,}008 unique objects across 31
+robotics categories ($\sim$37.2\,GB, MIT metadata license). Every object uses a uniform
+right-handed Y-up coordinate frame at unit scale and ships in three aligned files: a
+glTF 2.0 Binary (\texttt{.glb}) mesh for physics simulators, plus \emph{both} a Niantic
+SPZ~v2 (\texttt{.spz}) and a PlayCanvas SOG~v2 (\texttt{.sog}) 3D Gaussian splat, so
+every asset loads natively in SparkJS and PlayCanvas without conversion. The released
+pipeline runs the whole process, from text prompt to checked mesh and splats, along
+either of two pathways: \emph{online}, through cloud text-to-image and image-to-3D
+services, or fully \emph{offline} on a single Apple Silicon computer with open-weight
+models (\texttt{Qwen-Image-2.1} and \texttt{TRELLIS.2-4B}). Deterministic procedural
+geometry builds precision items such as calibration boards and fiducial markers. The meshes and splats are hosted on Hugging Face (DOI
+\href{https://doi.org/10.57967/hf/9199}{10.57967/hf/9199}); the pipeline code, prompt
+manifests, and tests are archived on Zenodo (DOI
 \href{https://doi.org/10.5281/zenodo.25641695}{10.5281/zenodo.25641695}; concept DOI
 \href{https://doi.org/10.5281/zenodo.20697491}{10.5281/zenodo.20697491}). This descriptor
-presents the motivation, related collections, online and local generation workflows,
-dual-format splat conversion, intended uses, task coverage, file structure, and limitations.
+presents the motivation, related collections, both generation pathways, splat
+conversion, intended uses, task coverage, file structure, and limitations.
 \end{abstract}
 
 \section{Introduction and Motivation}
@@ -318,7 +316,7 @@ and \texttt{categories.json} counts (2{,}008 unique object instances total, each
 with both \texttt{.spz} and \texttt{.sog} splats in \texttt{v1.1.0}). Following standard
 3D-dataset conventions~\cite{chang2015shapenet,deitke2023objaverse,wu2023omniobject3d},
 every instance has a unique \texttt{<category>/<id>} key (\texttt{uid} in
-\texttt{meshes.json}) and a distinct GLB SHA-256 digest (zero exact duplicate meshes).
+\texttt{meshes.json}) and its own distinct GLB file (no two meshes are byte-identical).
 Seventy-two short names appear as distinct visual variants across two categories (for
 example, \nolinkurl{household/bin_sorting_blue} is a square storage tub whereas
 \nolinkurl{manipulation/bin_sorting_blue} is an open-front industrial parts bin).
@@ -326,7 +324,7 @@ example, \nolinkurl{household/bin_sorting_blue} is a square storage tub whereas
 {\small
 \begin{longtable}{@{}r >{\raggedright\arraybackslash}p{3.5cm} r >{\raggedright\arraybackslash}p{7.6cm}@{}}
 \caption{Category roster and unique object counts in \texttt{cobot-atlas}
-  (\texttt{v1.1.0}, SHA-256 deduplicated).}\label{tab:categories}\\
+  (\texttt{v1.1.0}).}\label{tab:categories}\\
 \toprule
 \# & Category & Count & Representative contents \\
 \midrule
@@ -459,7 +457,7 @@ Verified splat viewers & \texttt{@sparkjsdev/spark}~2.4.0 (\texttt{.spz}, \textt
 Coordinate system & Y-up, right-handed (RUB for GLB, SPZ~v2, and SOG~v2) \\
 Scale & Unit-normalized ($\sim$1 unit maximum bounding extent) \\
 Nominal object size & 3--20\,cm (uncalibrated; rescale per simulator task) \\
-Unique instances & 2{,}008 (\texttt{uid}: \texttt{<category>/<id>} across 31 categories; SHA-256 deduplicated, 0 duplicate meshes; 100\% aligned with \texttt{categories.json}) \\
+Unique instances & 2{,}008 (\texttt{uid}: \texttt{<category>/<id>} across 31 categories) \\
 Total deposit size & $\sim$37.2\,GB (hosted exclusively on Hugging Face; no Git LFS) \\
 License & MIT (declared in dataset and code metadata) \\
 \bottomrule

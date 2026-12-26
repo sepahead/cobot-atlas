@@ -16,7 +16,7 @@
 <a href="https://doi.org/10.5281/zenodo.20697491"><img src="https://img.shields.io/badge/Zenodo_Concept_DOI-10.5281%2Fzenodo.20697491-1E5F74?style=flat-square" alt="Zenodo Concept DOI" height="28"></a>
 </p>
 
-`cobot-atlas` provides **2,008 unique 3D object instances** across `31` robotics categories (SHA-256 deduplicated, zero duplicate meshes, ~37.2 GB total, MIT metadata license) where **every object ships as a glTF 2.0 Binary (GLB) mesh plus both 3D Gaussian splat formats** (`2,008` Niantic SPZ v2 + `2,008` PlayCanvas SOG v2 = **4,016 splat files**) spanning industrial components, geometric primitives, household items, YCB-inspired objects, robot hardware, and perception-robustness props for collaborative robot simulation, VLA training, real-time 3DGS viewers, and robotics benchmarking.
+`cobot-atlas` provides **2,008 unique 3D object instances** across `31` robotics categories (~37.2 GB total, MIT metadata license) where **every object ships as a glTF 2.0 Binary (GLB) mesh plus both 3D Gaussian splat formats** (`2,008` Niantic SPZ v2 + `2,008` PlayCanvas SOG v2 = **4,016 splat files**) spanning industrial components, geometric primitives, household items, YCB-inspired objects, robot hardware, and perception-robustness props for collaborative robot simulation, VLA training, real-time 3DGS viewers, and robotics benchmarking.
 
 ## Dataset (Hosted Exclusively on Hugging Face)
 
@@ -37,7 +37,7 @@ All 3D mesh binaries and Gaussian splats live on Hugging Face — **no `.glb`, `
 | YCB-inspired | 72 | Mustard bottle, spam can, cracker box, bowls, cups |
 | Food | 66 | Fruits, vegetables, prepared items |
 | + 24 more | 494 | Fabric, tools, toys, vehicles, lab equipment, calibration, occluders, transparent solids |
-| **Total** | **2,008** | *2,008 unique GLB + 2,008 SPZ v2 + 2,008 SOG v2 files (SHA-256 deduplicated; 0 duplicate meshes)* |
+| **Total** | **2,008** | *2,008 unique GLB + 2,008 SPZ v2 + 2,008 SOG v2 files* |
 
 ### How it works (online & local offline)
 

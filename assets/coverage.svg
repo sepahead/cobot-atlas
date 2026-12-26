@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 431.0 445.0" width="431.0pt" height="445.0pt">
   <title>cobot-atlas: What it offers robotics and what to add</title>
-  <desc>Bar chart of 2,023 cobot-atlas manifest records across 7 robotics roles and 31 categories, and table of 8 robotics tasks with current coverage and suggested additions.</desc>
+  <desc>Bar chart of 2,008 unique cobot-atlas 3D objects across 7 robotics roles and 31 categories, and table of 8 robotics tasks with current coverage and suggested additions.</desc>
   <style>text { font-family: "Source Sans Pro", "Helvetica Neue", Arial, sans-serif; }</style>
   <rect x="14.00" y="11.00" width="2.40" height="9.20" rx="1.2" fill="#B28218"/>
   <text x="21.50" y="18.60" font-size="7.2" fill="#8F6208" font-weight="700" letter-spacing="0.55">COBOT-ATLAS · WHAT IT OFFERS ROBOTICS AND WHAT TO ADD</text>
-  <text x="14.00" y="33.50" font-size="6.8" fill="#1E2D3D" font-weight="700">(a) Manifest records by role and category</text>
-  <text x="417.00" y="33.50" font-size="5.5" fill="#596A73" text-anchor="end">2,023 records · 1,936 unique IDs · 31 categories · GLB + SPZ/SOG</text>
+  <text x="14.00" y="33.50" font-size="6.8" fill="#1E2D3D" font-weight="700">(a) Unique 3D objects by role and category</text>
+  <text x="417.00" y="33.50" font-size="5.5" fill="#596A73" text-anchor="end">2,008 unique objects · 31 categories · GLB + SPZ/SOG</text>
   <text x="14.00" y="52.60" font-size="6.2" fill="#1F3F60" font-weight="700">Robots and platforms</text>
   <rect x="106.00" y="45.00" width="32.80" height="10.20" rx="1.0" fill="#1F3F60"/>
   <text x="110.21" y="51.70" font-size="5.05" fill="#FFFFFF">robotics</text>
@@ -24,14 +24,14 @@
   <text x="108.17" y="94.70" font-size="5.05" fill="#FFFFFF">tools</text>
   <text x="125.08" y="95.60" font-size="6.0" fill="#1E2D3D" font-weight="700">41</text>
   <text x="14.00" y="112.10" font-size="6.2" fill="#B28218" font-weight="700">Manipulation benchmarks</text>
-  <rect x="106.00" y="104.50" width="61.31" height="10.20" rx="1.0" fill="#B28218"/>
-  <text x="117.53" y="111.20" font-size="5.05" fill="#FFFFFF">manipulation</text>
-  <text x="147.72" y="111.20" font-size="5.05" fill="#FFFFFF" font-weight="700">163</text>
-  <rect x="167.96" y="104.50" width="26.72" height="10.20" rx="1.0" fill="#CDAD68"/>
-  <rect x="195.33" y="104.50" width="14.55" height="10.20" rx="1.0" fill="#D5BA80"/>
-  <rect x="210.53" y="104.50" width="5.43" height="10.20" rx="1.0" fill="#DDC798"/>
-  <rect x="216.61" y="104.50" width="4.29" height="10.20" rx="1.0" fill="#E5D4B0"/>
-  <text x="225.05" y="112.10" font-size="6.0" fill="#1E2D3D" font-weight="700">304</text>
+  <rect x="106.00" y="104.50" width="58.65" height="10.20" rx="1.0" fill="#B28218"/>
+  <text x="116.20" y="111.20" font-size="5.05" fill="#FFFFFF">manipulation</text>
+  <text x="146.39" y="111.20" font-size="5.05" fill="#FFFFFF" font-weight="700">156</text>
+  <rect x="165.30" y="104.50" width="26.72" height="10.20" rx="1.0" fill="#CDAD68"/>
+  <rect x="192.66" y="104.50" width="14.55" height="10.20" rx="1.0" fill="#D5BA80"/>
+  <rect x="207.87" y="104.50" width="5.43" height="10.20" rx="1.0" fill="#DDC798"/>
+  <rect x="213.95" y="104.50" width="4.29" height="10.20" rx="1.0" fill="#E5D4B0"/>
+  <text x="222.39" y="112.10" font-size="6.0" fill="#1E2D3D" font-weight="700">297</text>
   <rect x="106.00" y="118.40" width="4.80" height="4.80" rx="1.0" fill="#CDAD68" stroke="#CDAE69" stroke-width="0.4"/>
   <text x="113.30" y="122.40" font-size="5.25" fill="#334454">YCB-inspired</text>
   <text x="143.44" y="122.40" font-size="5.25" fill="#B28218" font-weight="700">72</text>
@@ -45,23 +45,23 @@
   <text x="277.23" y="122.40" font-size="5.25" fill="#334454">articulated</text>
   <text x="303.32" y="122.40" font-size="5.25" fill="#B28218" font-weight="700">13</text>
   <text x="14.00" y="138.60" font-size="6.2" fill="#743E37" font-weight="700">Everyday objects</text>
-  <rect x="106.00" y="131.00" width="67.39" height="10.20" rx="1.0" fill="#743E37"/>
-  <text x="123.65" y="137.70" font-size="5.05" fill="#FFFFFF">household</text>
-  <text x="147.68" y="137.70" font-size="5.05" fill="#FFFFFF" font-weight="700">179</text>
-  <rect x="174.04" y="131.00" width="24.44" height="10.20" rx="1.0" fill="#9B746F"/>
-  <text x="177.90" y="137.70" font-size="5.05" fill="#FFFFFF">food</text>
-  <text x="189.25" y="137.70" font-size="5.05" fill="#FFFFFF" font-weight="700">66</text>
-  <rect x="199.13" y="131.00" width="21.02" height="10.20" rx="1.0" fill="#A07B76"/>
-  <rect x="220.79" y="131.00" width="15.69" height="10.20" rx="1.0" fill="#A5827E"/>
-  <rect x="237.14" y="131.00" width="8.47" height="10.20" rx="1.0" fill="#AB8A86"/>
-  <rect x="246.26" y="131.00" width="5.81" height="10.20" rx="1.0" fill="#B0918D"/>
-  <rect x="252.72" y="131.00" width="4.29" height="10.20" rx="1.0" fill="#B59995"/>
-  <rect x="257.66" y="131.00" width="3.91" height="10.20" rx="1.0" fill="#BBA09C"/>
-  <rect x="262.22" y="131.00" width="3.15" height="10.20" rx="1.0" fill="#C0A7A4"/>
-  <rect x="266.03" y="131.00" width="3.15" height="10.20" rx="1.0" fill="#C5AFAC"/>
-  <rect x="269.83" y="131.00" width="2.39" height="10.20" rx="1.0" fill="#CAB6B3"/>
-  <rect x="272.87" y="131.00" width="2.01" height="10.20" rx="1.0" fill="#D0BDBB"/>
-  <text x="279.03" y="138.60" font-size="6.0" fill="#1E2D3D" font-weight="700">446</text>
+  <rect x="106.00" y="131.00" width="67.01" height="10.20" rx="1.0" fill="#743E37"/>
+  <text x="123.46" y="137.70" font-size="5.05" fill="#FFFFFF">household</text>
+  <text x="147.49" y="137.70" font-size="5.05" fill="#FFFFFF" font-weight="700">178</text>
+  <rect x="173.66" y="131.00" width="24.44" height="10.20" rx="1.0" fill="#9B746F"/>
+  <text x="177.52" y="137.70" font-size="5.05" fill="#FFFFFF">food</text>
+  <text x="188.87" y="137.70" font-size="5.05" fill="#FFFFFF" font-weight="700">66</text>
+  <rect x="198.75" y="131.00" width="21.02" height="10.20" rx="1.0" fill="#A07B76"/>
+  <rect x="220.41" y="131.00" width="15.69" height="10.20" rx="1.0" fill="#A5827E"/>
+  <rect x="236.76" y="131.00" width="8.47" height="10.20" rx="1.0" fill="#AB8A86"/>
+  <rect x="245.88" y="131.00" width="5.81" height="10.20" rx="1.0" fill="#B0918D"/>
+  <rect x="252.34" y="131.00" width="4.29" height="10.20" rx="1.0" fill="#B59995"/>
+  <rect x="257.28" y="131.00" width="3.91" height="10.20" rx="1.0" fill="#BBA09C"/>
+  <rect x="261.84" y="131.00" width="3.15" height="10.20" rx="1.0" fill="#C0A7A4"/>
+  <rect x="265.65" y="131.00" width="3.15" height="10.20" rx="1.0" fill="#C5AFAC"/>
+  <rect x="269.45" y="131.00" width="2.39" height="10.20" rx="1.0" fill="#CAB6B3"/>
+  <rect x="272.49" y="131.00" width="2.01" height="10.20" rx="1.0" fill="#D0BDBB"/>
+  <text x="278.65" y="138.60" font-size="6.0" fill="#1E2D3D" font-weight="700">445</text>
   <rect x="106.00" y="144.90" width="4.80" height="4.80" rx="1.0" fill="#A07B76" stroke="#A5827D" stroke-width="0.4"/>
   <text x="113.30" y="148.90" font-size="5.25" fill="#334454">miscellaneous</text>
   <text x="146.85" y="148.90" font-size="5.25" fill="#743E37" font-weight="700">57</text>
@@ -127,74 +127,74 @@
   <text x="154.57" y="189.20" font-size="5.25" fill="#334454">distractors</text>
   <text x="180.27" y="189.20" font-size="5.25" fill="#596A73" font-weight="700">8</text>
   <text x="14.00" y="205.40" font-size="6.2" fill="#1E2D3D" font-weight="700">Scenes and primitives</text>
-  <rect x="106.00" y="197.80" width="85.63" height="10.20" rx="1.0" fill="#1E2D3D"/>
-  <text x="133.40" y="204.50" font-size="5.05" fill="#FFFFFF">primitives</text>
-  <text x="156.18" y="204.50" font-size="5.05" fill="#FFFFFF" font-weight="700">227</text>
-  <rect x="192.28" y="197.80" width="10.37" height="10.20" rx="1.0" fill="#B2B8BD"/>
-  <text x="206.81" y="205.40" font-size="6.0" fill="#1E2D3D" font-weight="700">256</text>
+  <rect x="106.00" y="197.80" width="82.97" height="10.20" rx="1.0" fill="#1E2D3D"/>
+  <text x="132.06" y="204.50" font-size="5.05" fill="#FFFFFF">primitives</text>
+  <text x="154.85" y="204.50" font-size="5.05" fill="#FFFFFF" font-weight="700">220</text>
+  <rect x="189.62" y="197.80" width="10.37" height="10.20" rx="1.0" fill="#B2B8BD"/>
+  <text x="204.15" y="205.40" font-size="6.0" fill="#1E2D3D" font-weight="700">249</text>
   <rect x="106.00" y="211.70" width="4.80" height="4.80" rx="1.0" fill="#B2B8BD" stroke="#6D7681" stroke-width="0.4"/>
   <text x="113.30" y="215.70" font-size="5.25" fill="#334454">environments</text>
   <text x="145.88" y="215.70" font-size="5.25" fill="#1E2D3D" font-weight="700">29</text>
   <text x="14.00" y="230.30" font-size="6.8" fill="#1E2D3D" font-weight="700">(b) Robotics uses: what the atlas supplies and what to add</text>
-  <text x="14.00" y="243.80" font-size="5.8" fill="#596A73" font-weight="700">Task (records)</text>
+  <text x="14.00" y="243.80" font-size="5.8" fill="#596A73" font-weight="700">Task (objects)</text>
   <text x="115.00" y="243.80" font-size="5.8" fill="#596A73" font-weight="700">In the atlas</text>
   <text x="277.00" y="243.80" font-size="5.8" fill="#8F6208" font-weight="700">Suggested additions</text>
   <line x1="14.00" y1="247.30" x2="417.00" y2="247.30" stroke="#D2E0E2" stroke-width="0.75"/>
   <text x="14.00" y="255.80" font-size="6.2" fill="#1E2D3D" font-weight="700">Grasping and pick-and-place</text>
-  <text x="14.00" y="263.30" font-size="5.55" fill="#596A73">520 records</text>
+  <text x="14.00" y="263.30" font-size="5.55" fill="#596A73">512 objects</text>
   <text x="115.00" y="255.80" font-size="5.8" fill="#334454">YCB-inspired groceries and tools, mugs, bottles, cans, fruit,</text>
   <text x="115.00" y="262.90" font-size="5.8" fill="#334454">utensils, blocks</text>
   <text x="277.00" y="255.80" font-size="5.8" fill="#8F6208">containers with separate lids and screw caps; bagged and</text>
   <text x="277.00" y="262.90" font-size="5.8" fill="#8F6208">shrink-wrapped goods</text>
   <line x1="14.00" y1="269.70" x2="417.00" y2="269.70" stroke="#D2E0E2" stroke-width="0.4"/>
   <text x="14.00" y="276.20" font-size="6.2" fill="#1E2D3D" font-weight="700">Assembly and insertion</text>
-  <text x="14.00" y="283.70" font-size="5.55" fill="#596A73">345 records</text>
+  <text x="14.00" y="283.70" font-size="5.55" fill="#596A73">345 objects</text>
   <text x="115.00" y="276.20" font-size="5.8" fill="#334454">bolts, nuts, washers, gears, bearings, connectors, 2020</text>
   <text x="115.00" y="283.30" font-size="5.8" fill="#334454">extrusion, peg-insertion boards</text>
   <text x="277.00" y="276.20" font-size="5.8" fill="#8F6208">standard assembly task boards; cable harnesses with</text>
   <text x="277.00" y="283.30" font-size="5.8" fill="#8F6208">plugs; zip ties</text>
   <line x1="14.00" y1="290.10" x2="417.00" y2="290.10" stroke="#D2E0E2" stroke-width="0.4"/>
   <text x="14.00" y="296.60" font-size="6.2" fill="#1E2D3D" font-weight="700">Tool use</text>
-  <text x="14.00" y="304.10" font-size="5.55" fill="#596A73">87 records</text>
+  <text x="14.00" y="304.10" font-size="5.55" fill="#596A73">87 objects</text>
   <text x="115.00" y="296.60" font-size="5.8" fill="#334454">power drill, wrenches, pliers, caliper, screwdrivers, multimeter,</text>
   <text x="115.00" y="303.70" font-size="5.8" fill="#334454">wire strippers, soldering iron</text>
   <text x="277.00" y="296.60" font-size="5.8" fill="#8F6208">tool changers and ISO 9409 flanges; vises, jigs and fixtures</text>
   <line x1="14.00" y1="310.50" x2="417.00" y2="310.50" stroke="#D2E0E2" stroke-width="0.4"/>
   <text x="14.00" y="317.00" font-size="6.2" fill="#1E2D3D" font-weight="700">Bin picking and logistics</text>
-  <text x="14.00" y="324.50" font-size="5.55" fill="#596A73">39 records</text>
+  <text x="14.00" y="324.50" font-size="5.55" fill="#596A73">39 objects</text>
   <text x="115.00" y="317.00" font-size="5.8" fill="#334454">sorting bins, crates, boxes, trays, baskets, a pallet, conveyor</text>
   <text x="115.00" y="324.10" font-size="5.8" fill="#334454">sections, packaging</text>
   <text x="277.00" y="317.00" font-size="5.8" fill="#8F6208">standard totes (KLT, Euro boxes); cartons with barcode</text>
   <text x="277.00" y="324.10" font-size="5.8" fill="#8F6208">and QR labels; sacks</text>
   <line x1="14.00" y1="330.90" x2="417.00" y2="330.90" stroke="#D2E0E2" stroke-width="0.4"/>
   <text x="14.00" y="337.40" font-size="6.2" fill="#1E2D3D" font-weight="700">Articulated interaction</text>
-  <text x="14.00" y="344.90" font-size="5.55" fill="#596A73">24 records</text>
+  <text x="14.00" y="344.90" font-size="5.55" fill="#596A73">24 objects</text>
   <text x="115.00" y="337.40" font-size="5.8" fill="#334454">cabinets with open and closed doors, drawer units, hinges,</text>
   <text x="115.00" y="344.50" font-size="5.8" fill="#334454">laptops, folding ruler, tongs</text>
   <text x="277.00" y="337.40" font-size="5.8" fill="#8F6208">door handles, levers, knobs and handwheel valves;</text>
   <text x="277.00" y="344.50" font-size="5.8" fill="#8F6208">appliances with doors; faucets</text>
   <line x1="14.00" y1="351.30" x2="417.00" y2="351.30" stroke="#D2E0E2" stroke-width="0.4"/>
   <text x="14.00" y="357.80" font-size="6.2" fill="#1E2D3D" font-weight="700">Perception robustness</text>
-  <text x="14.00" y="365.30" font-size="5.55" fill="#596A73">100 records</text>
+  <text x="14.00" y="365.30" font-size="5.55" fill="#596A73">100 objects</text>
   <text x="115.00" y="357.80" font-size="5.8" fill="#334454">transparent and frosted solids, cloth, towels, rope, sponges,</text>
   <text x="115.00" y="364.90" font-size="5.8" fill="#334454">strong textures, occluding panels, distractors</text>
   <text x="277.00" y="357.80" font-size="5.8" fill="#8F6208">reflective metal parts in clutter; transparent containers</text>
   <text x="277.00" y="364.90" font-size="5.8" fill="#8F6208">holding liquid; dense mixed bins</text>
   <line x1="14.00" y1="371.70" x2="417.00" y2="371.70" stroke="#D2E0E2" stroke-width="0.4"/>
   <text x="14.00" y="378.20" font-size="6.2" fill="#1E2D3D" font-weight="700">Calibration and localization</text>
-  <text x="14.00" y="385.70" font-size="5.55" fill="#596A73">27 records</text>
+  <text x="14.00" y="385.70" font-size="5.55" fill="#596A73">27 objects</text>
   <text x="115.00" y="378.20" font-size="5.8" fill="#334454">ArUco and ChArUco boards, checkerboards, a color chart, a</text>
   <text x="115.00" y="385.30" font-size="5.8" fill="#334454">reference sphere, zone markers, lidar units</text>
   <text x="277.00" y="378.20" font-size="5.8" fill="#8F6208">AprilTag and QR fiducials; barcode labels; retroreflective</text>
   <text x="277.00" y="385.30" font-size="5.8" fill="#8F6208">lidar targets</text>
   <line x1="14.00" y1="392.10" x2="417.00" y2="392.10" stroke="#D2E0E2" stroke-width="0.4"/>
   <text x="14.00" y="398.60" font-size="6.2" fill="#1E2D3D" font-weight="700">Mobile robots in human spaces</text>
-  <text x="14.00" y="406.10" font-size="5.55" fill="#596A73">81 records</text>
+  <text x="14.00" y="406.10" font-size="5.55" fill="#596A73">81 objects</text>
   <text x="115.00" y="398.60" font-size="5.8" fill="#334454">legged and wheeled robots, a forklift, human figures, shelves,</text>
   <text x="115.00" y="405.70" font-size="5.8" fill="#334454">workbenches, safety cones and barriers</text>
   <text x="277.00" y="398.60" font-size="5.8" fill="#8F6208">doors, elevator buttons, light switches and wall sockets;</text>
   <text x="277.00" y="405.70" font-size="5.8" fill="#8F6208">carts on casters; helmets and high-visibility vests</text>
   <line x1="14.00" y1="412.50" x2="417.00" y2="412.50" stroke="#D2E0E2" stroke-width="0.4"/>
   <line x1="14.00" y1="427.50" x2="417.00" y2="427.50" stroke="#D2E0E2" stroke-width="0.5"/>
-  <text x="14.00" y="436.80" font-size="5.15" fill="#596A73">Source: cobot-atlas v1.1.0 manifest (meshes.json; schema shared with DOI revision 425eef2); one record can serve several tasks.</text>
+  <text x="14.00" y="436.80" font-size="5.15" fill="#596A73">Source: cobot-atlas v1.1.0 (rev edbc6bd; 2,008 SHA-256-unique objects); one object can serve several tasks.</text>
 </svg>

@@ -16,28 +16,28 @@
 <a href="https://doi.org/10.5281/zenodo.20697491"><img src="https://img.shields.io/badge/Zenodo_Concept_DOI-10.5281%2Fzenodo.20697491-1E5F74?style=flat-square" alt="Zenodo Concept DOI" height="28"></a>
 </p>
 
-`cobot-atlas` provides **2,023 glTF 2.0 Binary (GLB) meshes** across `31` categories (`1,936` distinct object names, ~37.3 GB total, MIT metadata license) where **every object ships in both 3D Gaussian splat formats** (`2,023` Niantic SPZ v2 + `2,023` PlayCanvas SOG v2 = **4,046 splat files**) spanning industrial components, geometric primitives, household items, YCB-inspired objects, robot hardware, and perception-robustness props for collaborative robot simulation, VLA training, real-time 3DGS viewers, and robotics benchmarking.
+`cobot-atlas` provides **2,008 unique 3D object instances** across `31` robotics categories (SHA-256 deduplicated, zero duplicate meshes, ~37.2 GB total, MIT metadata license) where **every object ships as a glTF 2.0 Binary (GLB) mesh plus both 3D Gaussian splat formats** (`2,008` Niantic SPZ v2 + `2,008` PlayCanvas SOG v2 = **4,016 splat files**) spanning industrial components, geometric primitives, household items, YCB-inspired objects, robot hardware, and perception-robustness props for collaborative robot simulation, VLA training, real-time 3DGS viewers, and robotics benchmarking.
 
 ## Dataset (Hosted Exclusively on Hugging Face)
 
 All 3D mesh binaries and Gaussian splats live on Hugging Face — **no `.glb`, `.spz`, `.sog`, or raw mesh files are archived in Zenodo releases** (excluded via `.gitattributes` `export-ignore`, zero Git LFS):
 
-**[torusprime/cobot-atlas](https://huggingface.co/datasets/torusprime/cobot-atlas)** — 2,023 GLBs, 2,023 SPZ v2 splats, 2,023 SOG v2 splats, ~37.3 GB, MIT license.
+**[torusprime/cobot-atlas](https://huggingface.co/datasets/torusprime/cobot-atlas)** — 2,008 unique GLB meshes, 2,008 SPZ v2 splats, 2,008 SOG v2 splats, ~37.2 GB, MIT license.
 
 - **DOI-pinned initial cloud deposit (`v1.0.0`):** revision [`425eef2`](https://huggingface.co/datasets/torusprime/cobot-atlas/commit/425eef202822dcbcdc52440b2c7f986cbd41d5dd) ([`10.57967/hf/9199`](https://doi.org/10.57967/hf/9199))
-- **Repaired + Gaussian splat release (`v1.1.0` on `main`, revision [`f420996`](https://huggingface.co/datasets/torusprime/cobot-atlas/commit/f420996e16376cb4e7da192ccb6a876bc3611b0a)):** builds on GLB repair commit [`4c903b3`](https://huggingface.co/datasets/torusprime/cobot-atlas/commit/4c903b3738eb4c67b628f1d44d31f5d0b8be3443) — preserves the single dataset entry and cumulative HF downloads, unifies all 2,023 object paths under `data/<category>/<id>/<id>.{glb,spz,sog}` (100% aligned with `meshes.json` and `categories.json`), repairs **96 defective or misoriented object identifiers (`109` GLB files across all multi-category copies)** via 84 deterministic procedural PBR builders, 7 local Apple Silicon `Qwen-Image-2.1` → `TRELLIS.2-4B` reconstructions via [`relief-atlas`](https://github.com/sepahead/relief-atlas), and 5 debris-pruned/verified repairs, and adds both `.spz` (verified live in `@sparkjsdev/spark@2.4.0`) and `.sog` (verified live in `playcanvas@2.25.0` & `@sparkjsdev/spark@2.4.0`) Gaussian splats for every object.
+- **Repaired + deduplicated + Gaussian splat release (`v1.1.0` on `main`, revision [`edbc6bd`](https://huggingface.co/datasets/torusprime/cobot-atlas/commit/edbc6bd288a385671ab6f96403a4d62b248895e0)):** builds on GLB repair commit [`4c903b3`](https://huggingface.co/datasets/torusprime/cobot-atlas/commit/4c903b3738eb4c67b628f1d44d31f5d0b8be3443) — preserves the single dataset entry and cumulative HF downloads, SHA-256 deduplicates all 15 exact cross-category copies and unifies all **2,008 unique objects** under `data/<category>/<id>/<id>.{glb,spz,sog}` (explicit `uid: "<category>/<id>"`, 100% aligned with `meshes.json` and `categories.json`), repairs **96 defective or misoriented unique objects** via 84 deterministic procedural PBR builders, 7 local Apple Silicon `Qwen-Image-2.1` → `TRELLIS.2-4B` reconstructions via [`relief-atlas`](https://github.com/sepahead/relief-atlas), and 5 debris-pruned/verified repairs, and adds both `.spz` (verified live in `@sparkjsdev/spark@2.4.0`) and `.sog` (verified live in `playcanvas@2.25.0` & `@sparkjsdev/spark@2.4.0`) Gaussian splats for every object.
 
-| Category | Manifest Count | Examples |
+| Category | Unique Objects | Examples |
 |----------|---------------:|----------|
 | Industrial | 734 | ICs, connectors, bearings, gears, motors, sensors, fasteners |
-| Primitives | 227 | Cubes, spheres, cylinders, cones, tori in various colors |
-| Household | 179 | Kitchen utensils, containers, bottles, mugs, bowls, furniture |
-| Manipulation | 163 | Stacking blocks, peg-in-hole boards, Hanoi tower, shape sorters |
+| Primitives | 220 | Cubes, spheres, cylinders, cones, tori in various colors |
+| Household | 178 | Kitchen utensils, containers, bottles, mugs, bowls, furniture |
+| Manipulation | 156 | Stacking blocks, peg-in-hole boards, Hanoi tower, shape sorters |
 | Robotics | 88 | Robot arms, parallel/dexterous grippers, depth cameras, mobile bases |
 | YCB-inspired | 72 | Mustard bottle, spam can, cracker box, bowls, cups |
 | Food | 66 | Fruits, vegetables, prepared items |
 | + 24 more | 494 | Fabric, tools, toys, vehicles, lab equipment, calibration, occluders, transparent solids |
-| **Total** | **2,023** | *2,023 GLB + 2,023 SPZ v2 + 2,023 SOG v2 files (100% manifest-aligned)* |
+| **Total** | **2,008** | *2,008 unique GLB + 2,008 SPZ v2 + 2,008 SOG v2 files (SHA-256 deduplicated; 0 duplicate meshes)* |
 
 ### How it works (online & local offline)
 

@@ -451,12 +451,12 @@ properties of the release.
 \caption{Summary of \texttt{cobot-atlas} asset properties on Hugging Face (\texttt{v1.1.0}).}\label{tab:properties}
 \vspace{4pt}
 \small
-\begin{tabular}{@{}ll@{}}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{10.6cm}@{}}
 \toprule
 Property & Value \\
 \midrule
 Mesh format & GLB (glTF 2.0 Binary), 2{,}024 files ($\sim$33.5\,GB) \\
-Gaussian splats (both per object) & SPZ~v2 gzip (all 2{,}024 objects, 2.92\,GB) + SOG~v2 WebP (all 2{,}024 objects, 2.36\,GB) \\
+Gaussian splats (per object) & Both SPZ~v2 gzip (all 2{,}024 objects, 2.92\,GB) and SOG~v2 WebP (all 2{,}024 objects, 2.36\,GB) \\
 Verified splat viewers & \texttt{@sparkjsdev/spark}~2.4.0 (\texttt{.spz}, \texttt{.sog}); \texttt{playcanvas}~2.25.0 (\texttt{.sog}) \\
 Coordinate system & Y-up, right-handed (RUB for GLB, SPZ~v2, and SOG~v2) \\
 Scale & Unit-normalized ($\sim$1 unit maximum bounding extent) \\

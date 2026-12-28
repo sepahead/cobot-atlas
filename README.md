@@ -42,7 +42,12 @@ All 3D mesh binaries and Gaussian splats live on Hugging Face — **no `.glb`, `
 ### How it works (online & local offline)
 
 <p align="center">
-  <img src="assets/pipeline.svg" width="860" alt="End-to-end cobot-atlas pipeline diagram showing object recipes and optional local AI prompt helper, three 3D creation paths (online cloud baseline, local exact geometry, local offline Apple Silicon AI), automatic checks plus optional AI visual inspector, and dual-format Hugging Face release (GLB meshes and paired SPZ/SOG Gaussian splats) separated from GitHub/Zenodo code.">
+  <a href="assets/pipeline.svg">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg">
+    <img src="assets/pipeline.svg" width="860" alt="End-to-end cobot-atlas pipeline diagram showing object recipes and optional local AI prompt helper, three 3D creation paths (online cloud baseline, local exact geometry, local offline Apple Silicon AI), automatic checks plus optional AI visual inspector, and dual-format Hugging Face release (GLB meshes and paired SPZ/SOG Gaussian splats) separated from GitHub/Zenodo code.">
+  </picture>
+  </a>
 </p>
 
 <p align="center"><a href="https://raw.githubusercontent.com/sepahead/cobot-atlas/main/assets/figures/pipeline.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a></p>
@@ -50,7 +55,12 @@ All 3D mesh binaries and Gaussian splats live on Hugging Face — **no `.glb`, `
 ### Representative meshes
 
 <p align="center">
-  <img src="assets/gallery.svg" width="860" alt="Forty-two cobot-atlas meshes rendered in a uniform studio view from repaired revision 4c903b3 (v1.1.0), six for each of seven robotics roles: robots and platforms, industrial components, tools, manipulation benchmarks, everyday objects, perception and calibration, and scenes and primitives.">
+  <a href="assets/gallery.svg">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/gallery-dark.svg">
+    <img src="assets/gallery.svg" width="860" alt="Forty-two cobot-atlas meshes rendered in a uniform studio view from repaired revision 4c903b3 (v1.1.0), six for each of seven robotics roles: robots and platforms, industrial components, tools, manipulation benchmarks, everyday objects, perception and calibration, and scenes and primitives.">
+  </picture>
+  </a>
 </p>
 
 <p align="center"><a href="https://raw.githubusercontent.com/sepahead/cobot-atlas/main/assets/figures/gallery.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a></p>
@@ -62,7 +72,12 @@ fill its tile, so physical sizes are not comparable across tiles.
 ### Coverage for robotics tasks
 
 <p align="center">
-  <img src="assets/coverage.svg" width="860" alt="Bar chart of manifest records by robotics role and category, and a table of eight manipulation tasks with the records that serve each task and suggested additions.">
+  <a href="assets/coverage.svg">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/coverage-dark.svg">
+    <img src="assets/coverage.svg" width="860" alt="Bar chart of manifest records by robotics role and category, and a table of eight manipulation tasks with the records that serve each task and suggested additions.">
+  </picture>
+  </a>
 </p>
 
 <p align="center"><a href="https://raw.githubusercontent.com/sepahead/cobot-atlas/main/assets/figures/coverage.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a></p>

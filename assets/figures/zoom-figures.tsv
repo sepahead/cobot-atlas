@@ -1,0 +1,5 @@
+# base: https://raw.githubusercontent.com/sepahead/cobot-atlas/main/
+image	height	source	source_sha256
+pipeline.png	1438	assets/pipeline.svg	c56aa4ea5a3f05de0540001cf58f059e717898a646814a419f6ddce6fc8880ad
+gallery.png	2912	assets/gallery.svg	c0596666664adb1daa6212477764b203b977088edb898d5c293e6d1d7ea18e41
+coverage.png	2379	assets/coverage.svg	bd11542a18818859d68a8f2c397847a345d12ff9d32336f6b20d7126b1796261

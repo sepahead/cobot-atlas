@@ -63,7 +63,8 @@
       "when": "scripts/local/ or tests/ changes",
       "command": "python3 -m unittest discover -s tests -v",
       "cost": "fast"
-    }
+    },
+    {"id": "zoom-figures", "when": "README.md, a README figure source, assets/zoom.svg or assets/figures/ changes", "command": "python3 -IBS scripts/zoom_figures.py --check", "cost": "fast"}
   ],
   "generated": [
     {
@@ -77,7 +78,8 @@
     {
       "path": "assets/coverage.svg",
       "regenerate": "generated from deduplicated v1.1.0 manifest counts (edbc6bd, 2,008 SHA-256-unique objects across 31 categories); ask the owner"
-    }
+    },
+    {"path": "assets/figures/", "regenerate": "python3 scripts/zoom_figures.py --write (needs rsvg-convert and Pillow); README zoom buttons open these opaque PNGs"}
   ],
   "frozen": [
     {

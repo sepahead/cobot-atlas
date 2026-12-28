@@ -45,11 +45,15 @@ All 3D mesh binaries and Gaussian splats live on Hugging Face — **no `.glb`, `
   <img src="assets/pipeline.svg" width="860" alt="End-to-end cobot-atlas pipeline diagram showing object recipes and optional local AI prompt helper, three 3D creation paths (online cloud baseline, local exact geometry, local offline Apple Silicon AI), automatic checks plus optional AI visual inspector, and dual-format Hugging Face release (GLB meshes and paired SPZ/SOG Gaussian splats) separated from GitHub/Zenodo code.">
 </p>
 
+<p align="center"><a href="https://raw.githubusercontent.com/sepahead/cobot-atlas/main/assets/figures/pipeline.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a></p>
+
 ### Representative meshes
 
 <p align="center">
   <img src="assets/gallery.svg" width="860" alt="Forty-two cobot-atlas meshes rendered in a uniform studio view from repaired revision 4c903b3 (v1.1.0), six for each of seven robotics roles: robots and platforms, industrial components, tools, manipulation benchmarks, everyday objects, perception and calibration, and scenes and primitives.">
 </p>
+
+<p align="center"><a href="https://raw.githubusercontent.com/sepahead/cobot-atlas/main/assets/figures/gallery.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a></p>
 
 Each mesh was checked against its SHA-256 digest and rendered with three.js (`0.188.0`) under
 one uniform light rig and camera from repaired revision `4c903b3` (`v1.1.0`). Each render is scaled to
@@ -60,6 +64,8 @@ fill its tile, so physical sizes are not comparable across tiles.
 <p align="center">
   <img src="assets/coverage.svg" width="860" alt="Bar chart of manifest records by robotics role and category, and a table of eight manipulation tasks with the records that serve each task and suggested additions.">
 </p>
+
+<p align="center"><a href="https://raw.githubusercontent.com/sepahead/cobot-atlas/main/assets/figures/coverage.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a></p>
 
 Task counts match categories and identifier prefixes, so one record can serve several
 tasks. Suggested additions name object classes that the atlas does not yet contain.
